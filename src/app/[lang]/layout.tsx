@@ -1,6 +1,9 @@
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf } from "@/i18n/locales";
+import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf, pathOf } from "@/i18n/locales";
+import { t } from "@/i18n/messages";
+import { LANGUAGE_ALTERNATES, SITE_URL, THEME_COLOR } from "@/lib/site";
 import "@/styles/fonts.css";
 
 export const dynamicParams = false;
@@ -9,13 +12,47 @@ export function generateStaticParams() {
   return ROUTE_LOCALES.map((lang) => ({ lang }));
 }
 
-type Props = { children: ReactNode; params: Promise<{ lang: string }> };
+type Params = { params: Promise<{ lang: string }> };
 
-export default async function LangLayout({ children, params }: Props) {
+async function resolveLang({ params }: Params) {
   const { lang } = await params;
   if (!isRouteLocale(lang)) notFound();
+  return langOf(lang);
+}
+
+export async function generateMetadata(props: Params): Promise<Metadata> {
+  const lang = await resolveLang(props);
+  return {
+    metadataBase: SITE_URL,
+    title: t("meta.title", lang),
+    description: t("meta.desc", lang),
+    alternates: { canonical: pathOf(lang), languages: LANGUAGE_ALTERNATES },
+    openGraph: {
+      type: "website",
+      url: pathOf(lang),
+      title: t("meta.title", lang),
+      description: t("meta.desc", lang),
+      locale: lang === "pt" ? "pt_BR" : "en_US",
+      alternateLocale: lang === "pt" ? "en_US" : "pt_BR",
+    },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+  ],
+};
+
+export default async function LangLayout({ children, ...props }: Params & { children: ReactNode }) {
+  const lang = await resolveLang(props);
   return (
-    <html lang={HTML_LANG[langOf(lang)]}>
+    <html lang={HTML_LANG[lang]}>
       <body>{children}</body>
     </html>
   );
