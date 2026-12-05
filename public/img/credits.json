@@ -1,0 +1,47 @@
+{
+ "note": "Credits for the stand-in photographs in this folder. Only the 500 px and 960 px sizes are kept, because those are the only ones the page's srcset uses. The site footer credits all three.",
+ "photos": [
+  {
+   "file": "photo-f151468909-960.webp",
+   "files": [
+    "photo-f151468909-500.webp",
+    "photo-f151468909-960.webp"
+   ],
+   "id": "f151468909",
+   "alt": "Skateboard upside",
+   "by": "Cynroya",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Skateboard_upside.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f56012979-960.webp",
+   "files": [
+    "photo-f56012979-500.webp",
+    "photo-f56012979-960.webp"
+   ],
+   "id": "f56012979",
+   "alt": "Monarch electric guitar body",
+   "by": "Elmschrat",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monarch_electric_guitar_body.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f26017472-960.webp",
+   "files": [
+    "photo-f26017472-500.webp",
+    "photo-f26017472-960.webp"
+   ],
+   "id": "f26017472",
+   "alt": "Night Sky Stars Trees 02",
+   "by": "Michael J. Bennett",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Night_Sky_Stars_Trees_02.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
