@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf } from "@/i18n/locales";
+import "@/styles/fonts.css";
 
 export const dynamicParams = false;
 

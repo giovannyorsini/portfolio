@@ -1,9 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { APP_PORT, APP_URL } from "./tests/urls";
 
-const APP_PORT = 3100;
 const reuse = !process.env.CI;
-
-export const APP_URL = `http://localhost:${APP_PORT}`;
 
 export default defineConfig({
   testDir: "tests",
