@@ -2,6 +2,11 @@ import { defineConfig, devices } from "@playwright/test";
 import { APP_PORT, APP_URL } from "./tests/urls";
 
 const reuse = !process.env.CI;
+const ENGINES = [
+  ["chromium", "Desktop Chrome"],
+  ["webkit", "Desktop Safari"],
+  ["firefox", "Desktop Firefox"],
+] as const;
 
 export default defineConfig({
   testDir: "tests",
@@ -19,8 +24,10 @@ export default defineConfig({
     },
   ],
   projects: [
-    { name: "e2e-chromium", testDir: "tests/e2e", use: { ...devices["Desktop Chrome"] } },
-    { name: "e2e-webkit", testDir: "tests/e2e", use: { ...devices["Desktop Safari"] } },
-    { name: "e2e-firefox", testDir: "tests/e2e", use: { ...devices["Desktop Firefox"] } },
+    ...ENGINES.map(([engine, device]) => ({
+      name: `e2e-${engine}`,
+      testDir: "tests/e2e",
+      use: { ...devices[device] },
+    })),
   ],
 });

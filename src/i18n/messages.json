@@ -1,0 +1,474 @@
+{
+  "meta.title": {
+    "en": "Giovanny Orsini · Full-stack developer",
+    "pt": "[PT pending] Giovanny Orsini · Full-stack developer"
+  },
+  "meta.desc": {
+    "en": "Giovanny Orsini, full-stack web developer in Brazil. React, TypeScript and Node.js, built with a measurer's habits from four years on construction sites.",
+    "pt": "[PT pending] Giovanny Orsini, full-stack web developer in Brazil."
+  },
+  "ui.skip": {
+    "en": "Skip to content",
+    "pt": "Pular para o conteúdo"
+  },
+  "ui.nav": {
+    "en": "Main",
+    "pt": "Principal"
+  },
+  "ui.lang": {
+    "en": "Language",
+    "pt": "Idioma"
+  },
+  "ui.lang.status": {
+    "en": "Language: English",
+    "pt": "Idioma: português"
+  },
+  "ui.theme.toLight": {
+    "en": "Switch to light theme",
+    "pt": "Mudar para o tema claro"
+  },
+  "ui.theme.toDark": {
+    "en": "Switch to dark theme",
+    "pt": "Mudar para o tema escuro"
+  },
+  "ui.menu.open": {
+    "en": "Open menu",
+    "pt": "Abrir menu"
+  },
+  "ui.menu.close": {
+    "en": "Close menu",
+    "pt": "Fechar menu"
+  },
+  "ui.home": {
+    "en": "Giovanny Orsini, back to top",
+    "pt": "Giovanny Orsini, voltar ao topo"
+  },
+  "ui.top": {
+    "en": "Back to top",
+    "pt": "Voltar ao topo"
+  },
+  "nav.about": {
+    "en": "About",
+    "pt": "Sobre"
+  },
+  "nav.work": {
+    "en": "Project",
+    "pt": "Projeto"
+  },
+  "nav.stack": {
+    "en": "Toolkit",
+    "pt": "Ferramentas"
+  },
+  "nav.beyond": {
+    "en": "Beyond",
+    "pt": "Além do código"
+  },
+  "nav.contact": {
+    "en": "Contact",
+    "pt": "Contato"
+  },
+  "hero.sig": {
+    "en": "Curious by nature.\nPractical by design.",
+    "pt": "Curiosidade no jeito de pensar.\nPraticidade na hora de fazer."
+  },
+  "hero.cta1": {
+    "en": "See the project",
+    "pt": "Ver o projeto"
+  },
+  "hero.cta2": {
+    "en": "Get in touch",
+    "pt": "Fale comigo"
+  },
+  "hero.portrait": {
+    "en": "Photo coming soon",
+    "pt": "Foto em breve"
+  },
+  "hero.portraitAlt": {
+    "en": "Space reserved for a portrait of Giovanny",
+    "pt": "Espaço reservado para um retrato do Giovanny"
+  },
+  "about.h": {
+    "en": "I came to software by way of *marketing and rooftops*.",
+    "pt": "Cheguei ao software passando *pelo marketing e pelos telhados*."
+  },
+  "about.p1": {
+    "en": "I started out in digital marketing, then spent four years installing gutters on homes, commercial sites and multi-storey buildings, and after that did an IT internship at Caterpillar. Marketing showed me how businesses talk to people. Construction taught me to plan the job, work carefully and own the result. On a roof, details aren’t optional.",
+    "pt": "Comecei no marketing digital, depois passei quatro anos instalando calhas em casas, obras comerciais e prédios de vários andares e, em seguida, fiz um estágio em TI na Caterpillar. O marketing me mostrou como as empresas conversam com as pessoas. A obra me ensinou a planejar o serviço, trabalhar com cuidado e responder pelo resultado. Em cima de um telhado, detalhe não é opcional."
+  },
+  "about.p2": {
+    "en": "Today I build for the web with React and TypeScript, and I’m in the final stretch of a Systems Analysis and Development degree at UNIP. I still work the same way: understand what’s needed, then make something that holds up in the real world.",
+    "pt": "Hoje construo para a web com React e TypeScript e estou na reta final do Tecnólogo em Análise e Desenvolvimento de Sistemas na UNIP. Continuo trabalhando do mesmo jeito: entender o que é preciso e fazer algo que funcione no mundo real."
+  },
+  "about.ledger": {
+    "en": "The road so far",
+    "pt": "O caminho até aqui"
+  },
+  "l1.t": {
+    "en": "Digital marketing",
+    "pt": "Marketing digital"
+  },
+  "l1.d": {
+    "en": "The business side of digital work: how companies show up online and reach the right people.",
+    "pt": "O lado de negócio do digital: como as empresas se apresentam on-line e chegam até as pessoas certas."
+  },
+  "l2.t": {
+    "en": "Gutter installation",
+    "pt": "Instalação de calhas"
+  },
+  "l2.d": {
+    "en": "Four years and 780+ installations on residential and commercial work, multi-storey buildings included. Plan it, measure it, do it properly.",
+    "pt": "Quatro anos e mais de 780 instalações em obras residenciais e comerciais, incluindo prédios de vários andares. Planejar, medir e fazer direito."
+  },
+  "l3.t": {
+    "en": "Web development",
+    "pt": "Desenvolvimento web"
+  },
+  "l3.d": {
+    "en": "Full-stack web apps with React and TypeScript, and the backend chosen to fit each project.",
+    "pt": "Aplicações web full-stack com React e TypeScript, e o back-end escolhido para cada projeto."
+  },
+  "work.h": {
+    "en": "One project, built with intention.",
+    "pt": "Um projeto, feito com intenção."
+  },
+  "work.title": {
+    "en": "Automotive detailing website",
+    "pt": "Site para estética automotiva"
+  },
+  "work.status": {
+    "en": "Personal concept, in progress",
+    "pt": "Conceito pessoal, em desenvolvimento"
+  },
+  "work.desc": {
+    "en": "A website concept I started on my own for an automotive detailing business. I’m working out how clear services, careful visuals and simple ways to get in touch can help a local business earn trust and turn interest into enquiries.",
+    "pt": "Um conceito de site que comecei por conta própria para um negócio de estética automotiva. Estou explorando como uma apresentação clara dos serviços, um visual cuidadoso e formas simples de contato podem ajudar um negócio local a transmitir confiança e receber pedidos de orçamento."
+  },
+  "work.focus": {
+    "en": "What I’m working out",
+    "pt": "O que estou explorando"
+  },
+  "work.f1": {
+    "en": "Service presentation",
+    "pt": "Apresentação dos serviços"
+  },
+  "work.f2": {
+    "en": "Responsive UX",
+    "pt": "Experiência responsiva"
+  },
+  "work.f3": {
+    "en": "Clear ways to get in touch",
+    "pt": "Contato sem complicação"
+  },
+  "work.f4": {
+    "en": "Visual storytelling",
+    "pt": "Narrativa visual"
+  },
+  "work.preview": {
+    "en": "Concept preview",
+    "pt": "Prévia do conceito"
+  },
+  "work.previewAlt": {
+    "en": "Concept preview of the automotive detailing website: a dark layout with a purple accent, shown as an abstract wireframe on desktop and phone. Not a finished website.",
+    "pt": "Prévia do conceito do site de estética automotiva: um layout escuro com destaque roxo, mostrado como wireframe abstrato no desktop e no celular. Não é um site finalizado."
+  },
+  "work.case": {
+    "en": "Case study in progress",
+    "pt": "Estudo de caso em andamento"
+  },
+  "stack.h": {
+    "en": "*The right tools* for the problem.",
+    "pt": "*As ferramentas certas* para cada problema."
+  },
+  "stack.intro": {
+    "en": "I don’t force every project into the same stack. Requirements first, then the tools and architecture that suit the job.",
+    "pt": "Não forço todo projeto a usar a mesma stack. Primeiro os requisitos; depois, as ferramentas e a arquitetura que combinam com o trabalho."
+  },
+  "stack.fe.t": {
+    "en": "Frontend",
+    "pt": "Front-end"
+  },
+  "stack.fe.d": {
+    "en": "Responsive interfaces and reusable components.",
+    "pt": "Interfaces responsivas e componentes reutilizáveis."
+  },
+  "stack.be.t": {
+    "en": "Backend",
+    "pt": "Back-end"
+  },
+  "stack.be.d": {
+    "en": "TypeScript on Node.js. The framework depends on the project, and Next.js comes in when a full-stack React app is the better fit.",
+    "pt": "TypeScript com Node.js. O framework depende do projeto, e o Next.js entra quando uma aplicação React full-stack faz mais sentido."
+  },
+  "stack.wf.t": {
+    "en": "Workflow",
+    "pt": "Fluxo de trabalho"
+  },
+  "stack.wf.d": {
+    "en": "What I use every day to build, track and improve.",
+    "pt": "O que uso no dia a dia para construir, versionar e melhorar."
+  },
+  "beyond.h": {
+    "en": "A few things that keep me curious.",
+    "pt": "Algumas coisas que mantêm minha curiosidade viva."
+  },
+  "b1.t": {
+    "en": "Skateboarding",
+    "pt": "Skate"
+  },
+  "b1.d": {
+    "en": "A way to reset, keep moving and get better one attempt at a time.",
+    "pt": "Uma forma de espairecer, continuar em movimento e evoluir uma tentativa de cada vez."
+  },
+  "b1.alt": {
+    "en": "A skateboard resting on pale paving",
+    "pt": "Um skate parado sobre um piso claro"
+  },
+  "b2.t": {
+    "en": "Music",
+    "pt": "Música"
+  },
+  "b2.d": {
+    "en": "Rock is home base, but my playlists wander off to *Bossa Nova*, American pop and rap. I play electric and acoustic guitar, and I have a soft spot for bass and ukulele.",
+    "pt": "Rock é meu ponto de partida, mas a playlist vai longe: *Bossa Nova*, pop americano, rap. Toco guitarra e violão, e tenho um carinho especial por baixo e ukulele."
+  },
+  "b2.alt": {
+    "en": "Close-up of a red electric guitar body with its pickup and bridge",
+    "pt": "Detalhe do corpo de uma guitarra elétrica vermelha, com captador e ponte"
+  },
+  "b3.t": {
+    "en": "Space & quantum physics",
+    "pt": "Espaço e física quântica"
+  },
+  "b3.d": {
+    "en": "I can lose track of time thinking about space and quantum physics. I don’t need the answers; I like the questions.",
+    "pt": "Consigo perder a noção do tempo pensando no espaço e em física quântica. Não preciso ter as respostas; gosto mesmo é das perguntas."
+  },
+  "b3.alt": {
+    "en": "A dense field of stars above dark treetops",
+    "pt": "Um céu cheio de estrelas sobre copas escuras de árvores"
+  },
+  "b4.t": {
+    "en": "Languages",
+    "pt": "Idiomas"
+  },
+  "b4.d": {
+    "en": "Portuguese is my first language, I’m fluent in English and I’m learning French. Different languages, different ways of seeing things.",
+    "pt": "Português é minha língua materna, sou fluente em inglês e estou aprendendo francês. Outras línguas, outras formas de ver as coisas."
+  },
+  "b4.l1": {
+    "en": "Native",
+    "pt": "Nativo"
+  },
+  "b4.l2": {
+    "en": "Fluent",
+    "pt": "Fluente"
+  },
+  "b4.l3": {
+    "en": "Learning",
+    "pt": "Aprendendo"
+  },
+  "b5.t": {
+    "en": "Hardware",
+    "pt": "Hardware"
+  },
+  "b5.d": {
+    "en": "My curiosity doesn’t stop at the browser. I like digging into how computers work, and sometimes I go too far down the PC performance-tuning rabbit hole.",
+    "pt": "Minha curiosidade não para no navegador. Gosto de entender como os computadores funcionam e, de vez em quando, me perco nos ajustes de desempenho do PC."
+  },
+  "how.h": {
+    "en": "How I approach a problem.",
+    "pt": "Como eu encaro um problema."
+  },
+  "p1.t": {
+    "en": "Understand before choosing",
+    "pt": "Entender antes de escolher"
+  },
+  "p1.d": {
+    "en": "The requirements, the people who’ll use it, and the actual problem, before any tool.",
+    "pt": "Os requisitos, quem vai usar e o problema de verdade, antes de qualquer ferramenta."
+  },
+  "p2.t": {
+    "en": "Choose what fits",
+    "pt": "Escolher o que encaixa"
+  },
+  "p2.d": {
+    "en": "Tools and architecture serve the project, not the other way around.",
+    "pt": "Ferramentas e arquitetura servem ao projeto, e não o contrário."
+  },
+  "p3.t": {
+    "en": "Build, learn, refine",
+    "pt": "Construir, aprender, refinar"
+  },
+  "p3.d": {
+    "en": "Try things, learn from the process and keep improving the details until it’s genuinely useful.",
+    "pt": "Testar, aprender com o processo e ajustar os detalhes até ficar útil de verdade."
+  },
+  "contact.h": {
+    "en": "Got an idea you’d like to get off the ground?",
+    "pt": "Tem uma ideia que gostaria de tirar do papel?"
+  },
+  "contact.sub": {
+    "en": "I’m interested in useful products, well-made projects and good collaborations. Tell me what you have in mind.",
+    "pt": "Gosto de produtos úteis, projetos bem feitos e boas parcerias. Me conta o que você tem em mente."
+  },
+  "contact.cta": {
+    "en": "Email me",
+    "pt": "Mande um e-mail"
+  },
+  "footer.line": {
+    "en": "Still curious. Still building.",
+    "pt": "Ainda curioso. Ainda construindo."
+  },
+  "footer.copy": {
+    "en": "© 2026 Giovanny Orsini.",
+    "pt": "© 2026 Giovanny Orsini."
+  },
+  "footer.photos": {
+    "en": "Stand-in photos via Wikimedia Commons:",
+    "pt": "Fotos provisórias via Wikimedia Commons:"
+  },
+  "footer.tm": {
+    "en": "Product names and logos are trademarks of their owners.",
+    "pt": "Nomes e logotipos de produtos são marcas de seus respectivos donos."
+  },
+  "l4.t": {
+    "en": "IT internship at Caterpillar",
+    "pt": "Estágio em TI na Caterpillar"
+  },
+  "l4.d": {
+    "en": "My first look at corporate IT: SAP-related support requests, worked through in English with colleagues in other locations.",
+    "pt": "Meu primeiro contato com a TI corporativa: solicitações de suporte relacionadas ao SAP, resolvidas em inglês com colegas de outras localidades."
+  },
+  "edu.t": {
+    "en": "Education",
+    "pt": "Formação"
+  },
+  "edu.d": {
+    "en": "Systems Analysis and Development (Tecnólogo), UNIP. Final semester, graduating July 2027.",
+    "pt": "Tecnólogo em Análise e Desenvolvimento de Sistemas, UNIP. Último semestre, conclusão em julho de 2027."
+  },
+  "stack.db.t": {
+    "en": "Databases",
+    "pt": "Bancos de dados"
+  },
+  "stack.db.d": {
+    "en": "Relational or document-based, chosen for the data and the project.",
+    "pt": "Relacional ou orientado a documentos, escolhido conforme os dados e o projeto."
+  },
+  "contact.mailAlt": {
+    "en": "or write to",
+    "pt": "ou escreva para"
+  },
+  "x4.intro": {
+    "en": "Hey, I’m Giovanny.",
+    "pt": "Olá, sou o Giovanny."
+  },
+  "x4.h1": {
+    "en": "Full-stack developer.\nI measure twice, *build once*.",
+    "pt": "Desenvolvedor full-stack.\nMeço duas vezes, *construo uma só*."
+  },
+  "x4.lede": {
+    "en": "I build web apps with React, TypeScript and Node.js, from the first sketch to the last pixel. Measuring carefully is a habit I brought from construction sites.",
+    "pt": "Construo aplicações web com React, TypeScript e Node.js, do primeiro rascunho ao último pixel. Medir com cuidado é um hábito que trouxe das obras."
+  },
+  "x4.f1": {
+    "en": "Based in Brazil",
+    "pt": "No Brasil"
+  },
+  "x4.f2": {
+    "en": "I work in English and Portuguese",
+    "pt": "Trabalho em inglês e português"
+  },
+  "x4.f3": {
+    "en": "Brasília time, GMT−3",
+    "pt": "Horário de Brasília, GMT−3"
+  },
+  "x4.pg.label": {
+    "en": "Component playground",
+    "pt": "Playground de componentes"
+  },
+  "x4.pg.code": {
+    "en": "Code",
+    "pt": "Código"
+  },
+  "x4.pg.preview": {
+    "en": "Preview",
+    "pt": "Prévia"
+  },
+  "x4.pg.replay": {
+    "en": "Replay",
+    "pt": "Repetir"
+  },
+  "x4.pg.busy": {
+    "en": "Rendering…",
+    "pt": "Renderizando…"
+  },
+  "x4.pg.done": {
+    "en": "Rendered",
+    "pt": "Renderizado"
+  },
+  "x4.card.role": {
+    "en": "Full-stack web developer",
+    "pt": "Desenvolvedor web full-stack"
+  },
+  "x4.card.status": {
+    "en": "Open to freelance & remote roles",
+    "pt": "Aberto a freelas e vagas remotas"
+  },
+  "x4.clk.mine": {
+    "en": "My time",
+    "pt": "Meu horário"
+  },
+  "x4.clk.yours": {
+    "en": "Your time",
+    "pt": "Seu horário"
+  },
+  "x4.clk.ahead": {
+    "en": "Brasília is {n} ahead of you.",
+    "pt": "Brasília está {n} à frente de você."
+  },
+  "x4.clk.behind": {
+    "en": "Brasília is {n} behind you.",
+    "pt": "Brasília está {n} atrás de você."
+  },
+  "x4.clk.same": {
+    "en": "We’re on the same time right now.",
+    "pt": "Estamos no mesmo horário agora."
+  },
+  "x4.clk.label": {
+    "en": "Local times",
+    "pt": "Horários locais"
+  },
+  "x4.avail": {
+    "en": "Open to freelance projects and remote full-time roles.",
+    "pt": "Aberto a projetos freelance e vagas remotas em tempo integral."
+  },
+  "x4.ct.time": {
+    "en": "Right now in Brasília: {t}.",
+    "pt": "Agora em Brasília: {t}."
+  },
+  "x4.mz.label": {
+    "en": "Measure",
+    "pt": "Medir"
+  },
+  "x4.mz.hint": {
+    "en": "Shows the size of each component, the way I measured on site",
+    "pt": "Mostra o tamanho de cada componente, como eu media nas obras"
+  },
+  "x4.mz.on": {
+    "en": "Measure mode on: dimension lines are drawn over the page.",
+    "pt": "Modo de medição ativado: as cotas aparecem sobre a página."
+  },
+  "x4.mz.off": {
+    "en": "Measure mode off.",
+    "pt": "Modo de medição desativado."
+  },
+  "x4.wink": {
+    "en": "I used to set gutters on roofs. Now I set them in *CSS*.",
+    "pt": "Troquei as calhas pelo código. A vontade de construir continua a mesma."
+  },
+  "x4.now": {
+    "en": "Now",
+    "pt": "Agora"
+  }
+}
