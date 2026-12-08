@@ -1,0 +1,100 @@
+:root {
+  --max: 1280px;
+  --gutter: 20px;
+  --gap: 16px;
+  --cols: 4;
+  --header-h: 64px;
+  --section-y: 96px;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-theme: 240ms;
+}
+
+@media (max-width: 359px) {
+  :root {
+    --gutter: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --gap: 20px;
+    --cols: 8;
+    --header-h: 70px;
+    --section-y: 120px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(40px, 5vw, 80px);
+    --gap: 24px;
+    --cols: 12;
+    --header-h: 76px;
+    --section-y: clamp(128px, 11vw, 160px);
+  }
+}
+
+:root {
+  --f-display: "Archivo", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --f-body: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ease-x: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-hover: 180ms;
+  --t-state: 320ms;
+  --t-enter: 600ms;
+
+  --bg: #101315;
+  --surface: #171c1f;
+  --surface-2: #1f2529;
+  --ink: #e7ecec;
+  --muted: #9aa4a8;
+  --accent: #86a8ff;
+  --on-accent: #0b0e10;
+  --line: #273034;
+  --line-strong: #4c575d;
+  --focus: #86a8ff;
+  --wet: #86a8ff;
+  --code-bg: #0c0f11;
+  --c-kw: #86a8ff;
+  --c-tag: #e7ecec;
+  --c-at: #8fd3c8;
+  --c-str: #e2c08d;
+  --c-p: #8b969b;
+  --c-n: #56636a;
+  --mz: #ff8a3d;
+  --mz-ink: #1a0d04;
+  --mz-col: color-mix(in srgb, #ff8a3d 5.5%, transparent);
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --tag-ink: #86a8ff;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #e4e7e5;
+  --surface: #f1f3f1;
+  --surface-2: #d6dbd9;
+  --ink: #141719;
+  --muted: #4e565b;
+  --accent: #1f4fd6;
+  --on-accent: #ffffff;
+  --line: #c3cac8;
+  --line-strong: #869094;
+  --focus: #1f4fd6;
+  --wet: #1f4fd6;
+  --code-bg: #f8f9f8;
+  --c-kw: #1f4fd6;
+  --c-tag: #141719;
+  --c-at: #0b6b61;
+  --c-str: #8a4b00;
+  --c-p: #5a6368;
+  --c-n: #8a9397;
+  --mz: #c2410c;
+  --mz-ink: #ffffff;
+  --mz-col: color-mix(in srgb, #c2410c 4%, transparent);
+  --tag-ink: #1840b0;
+  --shadow: 0 18px 40px -26px rgba(20, 23, 25, 0.45);
+  color-scheme: light;
+}

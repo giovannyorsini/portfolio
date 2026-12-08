@@ -1,0 +1,19 @@
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), var(--max));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.ln {
+  display: block;
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}

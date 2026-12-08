@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf, pathOf } from "@/i18n/locales";
 import { t } from "@/i18n/messages";
 import { LANGUAGE_ALTERNATES, SITE_URL, THEME_COLOR } from "@/lib/site";
-import "@/styles/fonts.css";
+import "@/styles";
 
 export const dynamicParams = false;
 

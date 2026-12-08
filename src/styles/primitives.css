@@ -1,0 +1,140 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.link-u {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+  padding-bottom: 2px;
+}
+
+.link-u:hover,
+a:hover > .link-u,
+a:focus-visible > .link-u {
+  background-size: 100% 1.5px;
+}
+
+.btn {
+  border-radius: 4px;
+  font-size: 15.5px;
+  letter-spacing: 0.005em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 84%, var(--ink));
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-state) var(--ease-x);
+}
+
+.btn:hover svg {
+  transform: translateY(2px);
+}
+
+.link-u {
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 6px) 0 calc(100% - 1.5px) / 0 4px
+      no-repeat;
+  transition: background-size 0.45s var(--ease-x);
+  padding-bottom: 5px;
+}
+
+.link-u:hover,
+a:hover > .link-u,
+a:focus-visible > .link-u {
+  background-size:
+    100% 1.5px,
+    100% 4px;
+}
+
+.ph {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.8s var(--ease-out),
+    filter 0.6s var(--ease);
+}
+
+@media (hover: hover) {
+  .ph:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.tape {
+  --tick: var(--line-strong);
+  height: 22px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px) 0 0 / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 40px) 0 0 / 100% 12px no-repeat;
+}
+
+.tape-n {
+  position: absolute;
+  top: 9px;
+  display: flex;
+  inset-inline: 0;
+  font-size: 10.5px;
+  font-stretch: 125%;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.tape-n span {
+  width: 80px;
+  flex: none;
+  padding-left: 4px;
+}

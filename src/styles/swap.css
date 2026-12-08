@@ -1,0 +1,17 @@
+.sx-g {
+  color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.i18n-fade {
+  animation: i18nFade 0.36s var(--ease) both;
+}
+
+@keyframes i18nFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
