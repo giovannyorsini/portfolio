@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ElementType } from "react";
-import { useLang } from "./LangProvider";
+import { useInitialLang } from "./LangProvider";
 import { message, type I18nKey } from "./messages";
 import { renderHTML } from "./render";
 
@@ -13,7 +13,7 @@ type Props<E extends ElementType> = { k: I18nKey; as?: E; fx?: Fx } & Omit<
 >;
 
 export function T<E extends ElementType = "span">({ k, as, fx, ...rest }: Props<E>) {
-  const { initialLang } = useLang();
+  const initialLang = useInitialLang();
   const Tag: ElementType = as ?? "span";
   return (
     <Tag
