@@ -1,0 +1,141 @@
+.stack-intro {
+  grid-column: 1 / -1;
+  font-size: 19px;
+  line-height: 1.55;
+  max-width: 48ch;
+  margin-top: -24px;
+  margin-bottom: 48px;
+}
+
+.spec {
+  grid-column: 1 / -1;
+}
+
+.spec-row {
+  display: grid;
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.spec-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-name {
+  font-size: clamp(28px, 7.6vw, 36px);
+}
+
+.spec-d {
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 34ch;
+  margin-top: 8px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-content: start;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tool img,
+.tool svg {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+  transition: transform var(--t-state) var(--ease-x);
+}
+
+.tool:hover img,
+.tool:hover svg {
+  transform: translateY(-2px);
+}
+
+.tool svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .ic-ink {
+  filter: invert(1) brightness(1.6);
+}
+
+.js .spec-row .tool {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.js .spec-row.is-in .tool {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-x) calc(var(--i, 0) * 40ms + 140ms),
+    transform 0.5s var(--ease-x) calc(var(--i, 0) * 40ms + 140ms);
+}
+
+@media (min-width: 768px) {
+  .spec-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .spec-head {
+    grid-column: 1 / span 3;
+  }
+
+  .tools {
+    grid-column: 4 / span 5;
+    padding-top: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stack-intro {
+    grid-column: 1 / span 7;
+    margin-top: -40px;
+    margin-bottom: 64px;
+  }
+
+  .spec-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding: 36px 0;
+  }
+
+  .spec-head {
+    grid-column: 1 / span 5;
+  }
+
+  .tools {
+    grid-column: 6 / span 7;
+  }
+
+  .tool {
+    font-size: 17px;
+  }
+}
+
+[data-theme="dark"] img[src$="mysql.svg"] {
+  filter: brightness(1.9) saturate(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .spec-row .tool {
+    opacity: 1;
+    transform: none;
+  }
+}
