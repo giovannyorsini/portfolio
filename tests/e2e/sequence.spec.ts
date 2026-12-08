@@ -10,6 +10,7 @@ test("the snippet types itself, then the card assembles and the preview shows", 
   await expect(page.locator(".pg-state")).toHaveAttribute("data-s", "busy");
   await expect(page.locator(".pg-state-t")).toHaveText("Rendering…");
   await expect(page.locator("#pg-code .caret")).toBeAttached();
+  await expect(page.locator("#pg-code pre")).toHaveAttribute("tabindex", "-1");
   await expect(page.locator("#pg-code .cl.is-hot")).toHaveCount(1, { timeout: 5000 });
 
   await expect(page.locator("#pg-t-prev")).toHaveAttribute("aria-selected", "true", { timeout: 8000 });
@@ -17,6 +18,7 @@ test("the snippet types itself, then the card assembles and the preview shows", 
   await expect(page.locator(".pg-state-t")).toHaveText("Rendered");
   await expect(page.locator("#pg-code .tk.on")).toHaveCount(28);
   await expect(page.locator("#pg-code .caret")).toHaveCount(0);
+  await expect(page.locator("#pg-code pre")).toHaveAttribute("tabindex", "0");
 });
 
 test("a tab click ends the sequence on that tab", async ({ page }) => {

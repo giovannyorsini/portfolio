@@ -23,6 +23,7 @@ const STATE_KEY = { busy: "x4.pg.busy", done: "x4.pg.done" } as const;
 export function createSequence(pg: HTMLElement, select: (tab: Tab, animate: boolean) => void): Sequence {
   const codePanel = pg.querySelector<HTMLElement>("#pg-code");
   const codeEl = codePanel?.querySelector("code");
+  const pre = codePanel?.querySelector("pre");
   const stateEl = pg.querySelector<HTMLElement>(".pg-state");
   const stateText = pg.querySelector(".pg-state-t");
   const caret = document.createElement("span");
@@ -48,6 +49,7 @@ export function createSequence(pg: HTMLElement, select: (tab: Tab, animate: bool
     pg.classList.remove("is-typing", "is-building");
     pg.removeAttribute("aria-busy");
     codePanel?.removeAttribute("aria-hidden");
+    if (pre) pre.tabIndex = 0;
     clearHot();
     pg.querySelectorAll("[data-part]").forEach((p) => p.classList.remove("is-on"));
     caret.remove();
@@ -69,6 +71,7 @@ export function createSequence(pg: HTMLElement, select: (tab: Tab, animate: bool
     pg.classList.add("is-typing", "is-building");
     pg.setAttribute("aria-busy", "true");
     codePanel?.setAttribute("aria-hidden", "true");
+    if (pre) pre.tabIndex = -1;
     setState("busy", false);
     select("code", false);
 
