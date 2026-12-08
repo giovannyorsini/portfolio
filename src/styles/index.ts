@@ -2,6 +2,7 @@ import "./fonts.css";
 import "./tokens.css";
 import "./base.css";
 import "./layout.css";
+import "@/components/header/header.css";
 import "./primitives.css";
 import "./reveal.css";
 import "./swap.css";
