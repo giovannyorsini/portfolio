@@ -11,6 +11,7 @@ export type BusEvents = {
   motion: boolean;
   swapped: Element;
   ready: undefined;
+  played: undefined;
 };
 
 type Handler<K extends keyof BusEvents> = (payload: BusEvents[K]) => void;

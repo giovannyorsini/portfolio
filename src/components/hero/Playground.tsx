@@ -10,10 +10,12 @@ import { isReduced } from "@/motion/reduced";
 import { requestPaint } from "@/motion/scroll";
 import { CodeView } from "./CodeView";
 import { ProfileCard } from "./ProfileCard";
+import { createSequence, type Sequence } from "./sequence";
 
 export type Tab = "code" | "prev";
 
 const HEIGHT_MS = 520;
+const START_DELAY_MS = 420;
 const AFTER_SCRAMBLE_MS = 1100;
 const TAB_KEYS = ["ArrowLeft", "ArrowRight", "Home", "End"];
 
@@ -21,6 +23,8 @@ export function Playground() {
   const { lang } = useLang();
   const initialLang = useInitialLang();
   const [tab, setTab] = useState<Tab>("prev");
+  const pgRef = useRef<HTMLDivElement>(null);
+  const sequenceRef = useRef<Sequence | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const codeTabRef = useRef<HTMLButtonElement>(null);
   const prevTabRef = useRef<HTMLButtonElement>(null);
@@ -74,6 +78,38 @@ export function Playground() {
   );
 
   useEffect(() => {
+    const pg = pgRef.current;
+    if (!pg) return;
+    const sequence = createSequence(pg, select);
+    sequenceRef.current = sequence;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    const skip = () => isReduced() || new URLSearchParams(location.search).get("intro") === "off";
+    const stops = [
+      on("ready", () => {
+        if (skip()) sequence.finish("prev");
+        else startTimer = setTimeout(sequence.play, START_DELAY_MS);
+      }),
+      on("lang", sequence.relabel),
+    ];
+    return () => {
+      clearTimeout(startTimer);
+      sequence.stop();
+      stops.forEach((stop) => stop());
+    };
+  }, [select]);
+
+  const choose = (which: Tab) => {
+    const sequence = sequenceRef.current;
+    if (sequence?.isRunning()) sequence.finish(which);
+    else select(which, true);
+  };
+
+  const replay = () => {
+    if (isReduced()) select("code", false);
+    else sequenceRef.current?.play();
+  };
+
+  useEffect(() => {
     let langTimer: ReturnType<typeof setTimeout> | undefined;
     const stops = [
       on("ready", moveTabInd),
@@ -106,7 +142,7 @@ export function Playground() {
 
   const label = t("x4.pg.label", lang);
   return (
-    <div className="pg" id="pg" role="region" aria-label={label}>
+    <div ref={pgRef} className="pg" id="pg" role="region" aria-label={label}>
       <div className="pg-bar">
         <div className="pg-tabs" role="tablist" aria-label={label} onKeyDown={onTabKey}>
           <T
@@ -120,7 +156,7 @@ export function Playground() {
             aria-controls="pg-code"
             aria-selected={tab === "code"}
             tabIndex={tab === "code" ? 0 : -1}
-            onClick={() => select("code", true)}
+            onClick={() => choose("code")}
           />
           <T
             as="button"
@@ -133,7 +169,7 @@ export function Playground() {
             aria-controls="pg-prev"
             aria-selected={tab === "prev"}
             tabIndex={tab === "prev" ? 0 : -1}
-            onClick={() => select("prev", true)}
+            onClick={() => choose("prev")}
           />
           <span ref={indRef} className="pg-tab-ind" aria-hidden="true" />
         </div>
@@ -144,7 +180,7 @@ export function Playground() {
           <i />
           <span className="pg-state-t" dangerouslySetInnerHTML={{ __html: t("x4.pg.done", initialLang) }} />
         </span>
-        <button className="pg-replay" type="button" aria-label={t("x4.pg.replay", lang)}>
+        <button className="pg-replay" type="button" aria-label={t("x4.pg.replay", lang)} onClick={replay}>
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M2.8 8.6a5.2 5.2 0 1 0 1.6-4.4" />
             <path d="M4.2 1.6v2.8H7" />
