@@ -2,6 +2,7 @@ import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { Hero } from "@/components/hero/Hero";
 import { Channel } from "@/components/overlays/Channel";
+import { MeasureButton, MeasureOverlay } from "@/components/overlays/Measure";
 import { About } from "@/components/sections/About";
 import { Beyond } from "@/components/sections/Beyond";
 import { Contact } from "@/components/sections/Contact";
@@ -26,8 +27,10 @@ export default function Page() {
         <About />
         <Beyond />
         <Contact />
+        <MeasureButton />
       </main>
       <Footer />
+      <MeasureOverlay />
       <LiveRegion />
       <PageMotion />
     </>

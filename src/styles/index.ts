@@ -19,3 +19,4 @@ import "@/components/sections/about.css";
 import "@/components/sections/beyond.css";
 import "@/components/sections/contact.css";
 import "@/components/footer/footer.css";
+import "@/components/overlays/measure.css";
