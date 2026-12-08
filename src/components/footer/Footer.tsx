@@ -1,15 +1,6 @@
 import { Fragment } from "react";
 import { T } from "@/i18n/T";
-
-const CREDITS = [
-  ["https://commons.wikimedia.org/wiki/File:Skateboard_upside.jpg", "Cynroya", "CC0"],
-  ["https://commons.wikimedia.org/wiki/File:Monarch_electric_guitar_body.jpg", "Elmschrat", "CC BY-SA 4.0"],
-  [
-    "https://commons.wikimedia.org/wiki/File:Night_Sky_Stars_Trees_02.jpg",
-    "Michael J. Bennett",
-    "CC BY-SA 3.0",
-  ],
-] as const;
+import { PHOTO_CREDITS } from "@/lib/credits";
 
 export function Footer() {
   return (
@@ -20,9 +11,16 @@ export function Footer() {
           <T as="p" k="footer.copy" />
           <p className="credits">
             <T k="footer.photos" />{" "}
-            {CREDITS.map(([href, author, licence], i) => (
-              <Fragment key={href}>
-                <a href={href}>{author}</a> ({licence}){i < CREDITS.length - 1 ? ", " : ". "}
+            {PHOTO_CREDITS.map(({ title, page, author, licence, licenceUrl }, i) => (
+              <Fragment key={page}>
+                <a href={page} lang="en">
+                  {title}
+                </a>
+                , {author} (
+                <a href={licenceUrl} rel="license">
+                  {licence}
+                </a>
+                ){i < PHOTO_CREDITS.length - 1 ? "; " : ". "}
               </Fragment>
             ))}
             <T k="footer.tm" />
