@@ -6,3 +6,4 @@ import "./primitives.css";
 import "./reveal.css";
 import "./swap.css";
 import "./theme.css";
+import "@/components/footer/footer.css";
