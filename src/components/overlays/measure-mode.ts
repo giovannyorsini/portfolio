@@ -9,6 +9,7 @@ const KEY = "go-x4-measure";
 const NEW_PING_MS = 4000;
 const AFTER_LANG_MS = 700;
 const RELAYOUT_DEBOUNCE_MS = 120;
+const SMALL_QUERY = "(max-width: 767px)";
 const HOVERABLE = "h1, h2, h3, h4, p, li, a, button, kbd, time";
 
 type Els = {
@@ -219,6 +220,19 @@ export function initMeasureMode({ btn, svg, cols, items, tip }: Els): () => void
     paint();
   };
 
+  const small = window.matchMedia(SMALL_QUERY);
+  let heroInView = false;
+  const tuck = () => btn.classList.toggle("is-tucked", small.matches && heroInView);
+  const hero = document.querySelector(".hero");
+  const heroWatch = hero
+    ? new IntersectionObserver(([entry]) => {
+        heroInView = !!entry?.isIntersecting;
+        tuck();
+      })
+    : null;
+  if (hero) heroWatch?.observe(hero);
+  small.addEventListener("change", tuck);
+
   let resizeTimer: ReturnType<typeof setTimeout> | undefined;
   let langTimer: ReturnType<typeof setTimeout> | undefined;
   const onResize = () => {
@@ -250,6 +264,8 @@ export function initMeasureMode({ btn, svg, cols, items, tip }: Els): () => void
     clearTimeout(resizeTimer);
     clearTimeout(langTimer);
     cancelAnimationFrame(state.raf);
+    heroWatch?.disconnect();
+    small.removeEventListener("change", tuck);
     btn.removeEventListener("click", onClick);
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("mousemove", onMove);

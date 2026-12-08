@@ -58,3 +58,20 @@ test.describe("desktop", () => {
     await expect(page.locator(".mz-tip")).toHaveText(/^<p> 18px \/ 29px, Archivo 400$/);
   });
 });
+
+test.describe("mobile", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("waits below the hero before it shows", async ({ page }) => {
+    await page.goto("/?intro=off&smooth=off");
+    const btn = page.locator(".mz-btn");
+    await expect(btn).toHaveClass(/is-tucked/);
+    await expect(btn).toBeHidden();
+    await page.locator("#work").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 600));
+    await expect(btn).not.toHaveClass(/is-tucked/);
+    await expect(btn).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(btn).toHaveClass(/is-tucked/);
+  });
+});
