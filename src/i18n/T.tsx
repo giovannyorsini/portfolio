@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type { ComponentPropsWithRef, ElementType } from "react";
 import { useInitialLang } from "./LangProvider";
 import { message, type I18nKey } from "./messages";
 import { renderHTML } from "./render";
@@ -8,7 +8,7 @@ import { renderHTML } from "./render";
 export type Fx = "scramble" | "fade";
 
 type Props<E extends ElementType> = { k: I18nKey; as?: E; fx?: Fx } & Omit<
-  ComponentPropsWithoutRef<E>,
+  ComponentPropsWithRef<E>,
   "children" | "dangerouslySetInnerHTML"
 >;
 

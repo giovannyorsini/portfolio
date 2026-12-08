@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import type { I18nKey } from "@/i18n/messages";
 import { T } from "@/i18n/T";
 import { on } from "@/motion/bus";
+import { Playground } from "./Playground";
 
 const FACTS: { k: I18nKey; icon: ReactNode }[] = [
   {
@@ -52,7 +53,9 @@ export function Hero() {
             <T as="a" k="hero.cta2" fx="scramble" className="btn btn-ghost" href="#contact" />
           </div>
         </div>
-        <div className="hero-pg" />
+        <div className="hero-pg">
+          <Playground />
+        </div>
         <div className="hero-foot">
           <T as="p" k="hero.sig" fx="scramble" className="hero-sig cond" />
           <ul className="facts">

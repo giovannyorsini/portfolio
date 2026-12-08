@@ -9,6 +9,8 @@ import "./swap.css";
 import "./theme.css";
 import "@/components/sections/artboard.css";
 import "@/components/hero/hero.css";
+import "@/components/hero/playground.css";
+import "@/components/hero/profile-card.css";
 import "@/components/sections/work.css";
 import "@/components/sections/stack.css";
 import "@/components/sections/how.css";

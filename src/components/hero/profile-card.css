@@ -1,0 +1,259 @@
+.pg-prev {
+  padding: 22px 16px;
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--line-strong) 60%, transparent) 1px,
+        transparent 1.2px
+      )
+      0 0 / 16px 16px,
+    var(--code-bg);
+}
+
+.pc {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.pc-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pc-av {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.pc-av span {
+  font-stretch: 125%;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.pc-name {
+  font-family: var(--f-display);
+  font-stretch: 72%;
+  font-weight: 720;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.pc-role {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin-top: 4px;
+}
+
+.pc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pc-chips li {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+}
+
+.pc-status {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pc-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: pulse 2.6s var(--ease-x) infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.pc-clocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pc-clocks.is-single {
+  grid-template-columns: 1fr;
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clock[hidden] {
+  display: none;
+}
+
+.dial {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+
+.dial-face {
+  fill: var(--code-bg);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.dial-ticks {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.dial-h,
+.dial-m {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  transform-origin: 24px 24px;
+}
+
+.dial-h {
+  stroke-width: 2.4;
+}
+
+.dial-m {
+  stroke-width: 1.6;
+}
+
+.dial-s {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linecap: round;
+  transform-origin: 24px 24px;
+  transition: transform 0.28s cubic-bezier(0.4, 2.1, 0.5, 1);
+}
+
+.dial-c {
+  fill: var(--accent);
+}
+
+.clk-txt {
+  display: grid;
+  min-width: 0;
+}
+
+.clk-l {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.clk-t {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.clk-c {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.clk-diff {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.clk-diff[hidden] {
+  display: none;
+}
+
+@container (min-width: 380px) {
+  .dial {
+    width: 52px;
+    height: 52px;
+  }
+
+  .clk-t {
+    font-size: 19px;
+  }
+}
+
+.no-js .clk-t,
+.no-js .dial {
+  display: none;
+}
+
+.pg.is-building [data-part] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.pg.is-building [data-part].is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-x),
+    transform 0.5s var(--ease-x);
+}
+
+@media (min-width: 768px) {
+  .pg-prev {
+    padding: 28px 24px;
+  }
+
+  .pc {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-s {
+    display: none;
+  }
+}
