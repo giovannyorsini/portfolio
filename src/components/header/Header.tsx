@@ -6,6 +6,7 @@ import { T } from "@/i18n/T";
 import { LangSwitch } from "./LangSwitch";
 import { Menu, useMenu } from "./Menu";
 import { NAV } from "./nav";
+import { NavIndicator } from "./NavIndicator";
 import { ThemeButton } from "./ThemeButton";
 
 export function Header() {
@@ -32,6 +33,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
+            <NavIndicator />
           </nav>
           <div className="controls">
             <LangSwitch />

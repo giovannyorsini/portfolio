@@ -22,18 +22,14 @@ test.describe("theme toggle", () => {
 
   test("follows the OS live only while nothing is saved", async ({ page }) => {
     await page.goto("/");
-    await expect
-      .poll(async () => {
-        await page.emulateMedia({ colorScheme: "dark" });
-        await page.emulateMedia({ colorScheme: "light" });
-        return page.locator("html").getAttribute("data-theme");
-      })
-      .toBe("light");
+    await expect(page.locator("html")).toHaveClass(/has-smooth/);
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator(".theme-btn").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.emulateMedia({ colorScheme: "light" });
     await page.emulateMedia({ colorScheme: "dark" });
     await page.emulateMedia({ colorScheme: "light" });
+    await page.waitForTimeout(800);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 });
