@@ -1,8 +1,39 @@
 "use client";
 
+import { useRef, type RefObject } from "react";
 import { useLang } from "@/i18n/LangProvider";
 import { t } from "@/i18n/messages";
 import { T } from "@/i18n/T";
+import { on } from "@/motion/bus";
+import { ScrollTrigger, useGSAP } from "@/motion/gsap";
+import { isReduced } from "@/motion/reduced";
+import { parallaxTransforms } from "@/motion/scroll-math";
+
+function useParallax(figure: RefObject<HTMLElement | null>) {
+  useGSAP(
+    () => {
+      const art = figure.current?.parentElement;
+      const desk = figure.current?.querySelector<HTMLElement>(".cp-desk");
+      const phone = figure.current?.querySelector<HTMLElement>(".cp-phone");
+      if (!art || !desk || !phone) return;
+      const apply = (progress: number) => {
+        const { desk: d, phone: p } = isReduced() ? { desk: "", phone: "" } : parallaxTransforms(progress);
+        desk.style.transform = d;
+        phone.style.transform = p;
+      };
+      const trigger = ScrollTrigger.create({
+        trigger: art,
+        start: "top bottom",
+        end: "bottom top",
+        onUpdate: (self) => apply(self.progress),
+        onRefresh: (self) => apply(self.progress),
+      });
+      const stop = on("motion", () => apply(trigger.progress));
+      return stop;
+    },
+    { scope: figure },
+  );
+}
 
 const HERO_LINES = (
   <>
@@ -13,8 +44,10 @@ const HERO_LINES = (
 
 export function ConceptArtboard() {
   const { lang } = useLang();
+  const ref = useRef<HTMLElement>(null);
+  useParallax(ref);
   return (
-    <figure className="cp" role="img" aria-label={t("work.previewAlt", lang)}>
+    <figure ref={ref} className="cp" role="img" aria-label={t("work.previewAlt", lang)}>
       <T k="work.preview" className="cp-tag" aria-hidden="true" />
       <div className="cp-desk" aria-hidden="true">
         <div className="cp-bar">
