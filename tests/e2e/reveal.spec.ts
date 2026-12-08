@@ -5,7 +5,7 @@ test.use({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 
 test("groups reveal when scrolled into view, once", async ({ page }) => {
   await page.goto("/?smooth=off");
   const head = page.locator("#how .sec-head");
-  await expect(page.locator("#work .sec-head")).toHaveClass(/is-in/);
+  await expect(page.locator(".hero")).toHaveClass(/is-on/);
   await expect(head).not.toHaveClass(/is-in/);
 
   await head.scrollIntoViewIfNeeded();
