@@ -1,5 +1,6 @@
 "use client";
 
+import { Picture } from "@/components/media/Picture";
 import { useLang } from "@/i18n/LangProvider";
 import { t } from "@/i18n/messages";
 import { T } from "@/i18n/T";
@@ -10,8 +11,8 @@ export function ProfileCard() {
   return (
     <article className="pc">
       <header className="pc-id" data-part="id">
-        <div className="pc-av" role="img" aria-label={t("hero.portraitAlt", lang)}>
-          <span aria-hidden="true">GO</span>
+        <div className="pc-av">
+          <Picture name="portrait-square" sizes="56px" alt="" loading="eager" />
         </div>
         <div>
           <p className="pc-name">Giovanny Orsini</p>

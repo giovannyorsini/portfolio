@@ -79,13 +79,9 @@
     "en": "Get in touch",
     "pt": "Fale comigo"
   },
-  "hero.portrait": {
-    "en": "Photo coming soon",
-    "pt": "Foto em breve"
-  },
   "hero.portraitAlt": {
-    "en": "Space reserved for a portrait of Giovanny",
-    "pt": "Espaço reservado para um retrato do Giovanny"
+    "en": "Portrait of Giovanny Orsini",
+    "pt": "Retrato de Giovanny Orsini"
   },
   "about.h": {
     "en": "I came to software by way of *marketing and rooftops*.",
