@@ -1,9 +1,10 @@
 import { T } from "@/i18n/T";
 import type { I18nKey } from "@/i18n/messages";
-import { ConceptArtboard } from "./ConceptArtboard";
+import { ProjectPreview } from "./ProjectPreview";
 import { SectionHead } from "./SectionHead";
 
 const FOCUS: I18nKey[] = ["work.f1", "work.f2", "work.f3", "work.f4"];
+export const NEBULA_URL = "https://autoestetica-ui.netlify.app";
 
 export function Work() {
   return (
@@ -12,7 +13,7 @@ export function Work() {
         <SectionHead id="work-h" k="work.h" />
         <article className="work-panel" data-reveal="">
           <div className="work-art">
-            <ConceptArtboard />
+            <ProjectPreview />
           </div>
           <div className="work-info">
             <T as="p" k="work.status" fx="scramble" className="status" />
@@ -24,7 +25,12 @@ export function Work() {
                 <T key={k} as="li" k={k} fx="fade" />
               ))}
             </ul>
-            <T as="p" k="work.case" fx="fade" className="case" />
+            <a className="btn btn-ghost work-link" href={NEBULA_URL} target="_blank" rel="noopener">
+              <T k="work.link" fx="fade" />
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M5 11 11 5M6 5h5v5" />
+              </svg>
+            </a>
           </div>
         </article>
       </div>

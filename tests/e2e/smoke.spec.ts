@@ -13,7 +13,7 @@ test("both locale pages are served with the right language", async ({ page }) =>
 
 test("every icon and photo loads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("img")).toHaveCount(21);
+  await expect(page.locator("img")).toHaveCount(23);
   const broken = await page.evaluate(async () => {
     const images = Array.from(document.images);
     images.forEach((img) => (img.loading = "eager"));

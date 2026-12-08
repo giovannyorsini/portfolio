@@ -128,20 +128,20 @@
     "pt": "Um projeto, feito com intenção."
   },
   "work.title": {
-    "en": "Automotive detailing website",
-    "pt": "Site para estética automotiva"
+    "en": "Nébula Detail Studio",
+    "pt": "Nébula Detail Studio"
   },
   "work.status": {
-    "en": "Personal concept, in progress",
-    "pt": "Conceito pessoal, em desenvolvimento"
+    "en": "Live, and still improving",
+    "pt": "No ar e em evolução"
   },
   "work.desc": {
-    "en": "A website concept I started on my own for an automotive detailing business. I’m working out how clear services, careful visuals and simple ways to get in touch can help a local business earn trust and turn interest into enquiries.",
-    "pt": "Um conceito de site que comecei por conta própria para um negócio de estética automotiva. Estou explorando como uma apresentação clara dos serviços, um visual cuidadoso e formas simples de contato podem ajudar um negócio local a transmitir confiança e receber pedidos de orçamento."
+    "en": "Car detailers in Piracicaba tend to look the same: template pages from Wix, Shopify or WooCommerce that blend into one another. Nébula is a fictional studio I created to show another way, a site with its own identity that makes each service clear and leads visitors straight to booking on WhatsApp. It’s live, and I keep shipping improvements.",
+    "pt": "Em Piracicaba, as estéticas automotivas costumam ter a mesma cara: páginas de modelo do Wix, Shopify ou WooCommerce, difíceis de diferenciar. A Nébula é um estúdio fictício que criei para mostrar outro caminho: um site com identidade própria, que deixa cada serviço claro e leva o visitante direto ao agendamento pelo WhatsApp. Está no ar, e sigo publicando melhorias."
   },
   "work.focus": {
-    "en": "What I’m working out",
-    "pt": "O que estou explorando"
+    "en": "What I keep refining",
+    "pt": "O que sigo refinando"
   },
   "work.f1": {
     "en": "Service presentation",
@@ -160,16 +160,12 @@
     "pt": "Narrativa visual"
   },
   "work.preview": {
-    "en": "Concept preview",
-    "pt": "Prévia do conceito"
+    "en": "Live site",
+    "pt": "Site no ar"
   },
   "work.previewAlt": {
-    "en": "Concept preview of the automotive detailing website: a dark layout with a purple accent, shown as an abstract wireframe on desktop and phone. Not a finished website.",
-    "pt": "Prévia do conceito do site de estética automotiva: um layout escuro com destaque roxo, mostrado como wireframe abstrato no desktop e no celular. Não é um site finalizado."
-  },
-  "work.case": {
-    "en": "Case study in progress",
-    "pt": "Estudo de caso em andamento"
+    "en": "The Nébula Detail Studio website on desktop and phone: a dark page with a purple accent and a black car.",
+    "pt": "O site da Nébula Detail Studio no desktop e no celular: uma página escura com destaque roxo e um carro preto."
   },
   "stack.h": {
     "en": "*The right tools* for the problem.",
@@ -466,5 +462,9 @@
   "x4.now": {
     "en": "Now",
     "pt": "Agora"
+  },
+  "work.link": {
+    "en": "See the live site",
+    "pt": "Ver o site no ar"
   }
 }

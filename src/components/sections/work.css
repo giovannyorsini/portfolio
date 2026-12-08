@@ -81,12 +81,13 @@
   background: var(--accent);
 }
 
-.case {
-  font-size: 14.5px;
-  color: var(--muted);
-  text-decoration: underline dashed;
-  text-underline-offset: 5px;
-  text-decoration-color: var(--line-strong);
+.work-link {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.work-link:hover svg {
+  transform: translate(2px, -2px);
 }
 
 @media (min-width: 768px) {

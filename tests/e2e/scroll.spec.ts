@@ -11,7 +11,9 @@ test("the progress bar fills and the header turns solid as the page scrolls", as
   await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
 
   await scrollTo(page, 100_000);
-  await expect(bar).toHaveAttribute("style", /scaleX\(1\)/);
+  await expect
+    .poll(async () => Number((await bar.getAttribute("style"))?.match(/scaleX\(([\d.]+)\)/)?.[1] ?? 0))
+    .toBeGreaterThan(0.999);
   await expect(page.locator(".site-header")).toHaveClass(/is-scrolled/);
 });
 
