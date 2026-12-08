@@ -1,0 +1,133 @@
+.interests {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 40px 24px;
+}
+
+.interest {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.interest .ph,
+.interest .langs {
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  transition:
+    transform var(--t-state) var(--ease-x),
+    box-shadow var(--t-state) var(--ease-x);
+}
+
+@media (hover: hover) {
+  .interest:hover .ph,
+  .interest:hover .langs {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+}
+
+.interest h3 {
+  font-size: clamp(26px, 7vw, 30px);
+  margin-top: 6px;
+}
+
+.interest p {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.interest em {
+  color: var(--ink);
+}
+
+.langs {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-top: 1px solid var(--line);
+}
+
+.lang-row:first-child {
+  border-top: 0;
+}
+
+.lang-code {
+  font-stretch: 125%;
+  font-weight: 300;
+  font-size: clamp(30px, 7vw, 40px);
+  letter-spacing: -0.01em;
+}
+
+.lang-lvl {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.lang-row--now .lang-lvl {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lang-bar {
+  flex: 1;
+  height: 1px;
+  margin: 0 16px;
+  background: var(--line-strong);
+}
+
+.lang-row--now .lang-bar {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 8px);
+}
+
+.hw {
+  grid-column: 1 / -1;
+  margin-top: 56px;
+  display: grid;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.hw h3 {
+  font-size: 24px;
+}
+
+.hw p {
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+@media (min-width: 768px) {
+  .interests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .interests {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hw {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+
+  .hw h3 {
+    grid-column: 1 / span 4;
+  }
+
+  .hw p {
+    grid-column: 5 / span 7;
+  }
+}

@@ -12,4 +12,5 @@ import "@/components/sections/work.css";
 import "@/components/sections/stack.css";
 import "@/components/sections/how.css";
 import "@/components/sections/about.css";
+import "@/components/sections/beyond.css";
 import "@/components/footer/footer.css";
