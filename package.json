@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --project=e2e-*",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

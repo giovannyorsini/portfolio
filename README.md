@@ -21,6 +21,7 @@ Live site: [giovannyorsini.dev](https://giovannyorsini.dev)
 | `pnpm test:e2e`                                | Behaviour, accessibility and SEO tests in Chromium, WebKit and Firefox (Playwright) |
 | `pnpm check:content`                           | Fails while any copy is still a placeholder                                         |
 | `pnpm images`                                  | Re-encode the photos in `src/assets/` into `public/img/`                            |
+| `pnpm brand`                                   | Re-render the favicon, app icons and social previews                                |
 
 Install the test browsers once with `pnpm exec playwright install chromium webkit firefox`.
 
@@ -64,7 +65,7 @@ Copy `.env.example` to `.env.local` for local overrides. On Vercel, set `NEXT_PU
 
 ```
 src/app/[lang]/  layout (html, metadata, boot script) and the page
-src/app/         sitemap and robots
+src/app/         sitemap, robots, favicon and app icons
 src/proxy.ts     locale negotiation
 src/assets/      original photos and screenshots (never served)
 src/components/  header, hero, sections, overlays (channel, measure), footer, media, shell
@@ -73,7 +74,7 @@ src/motion/      event bus, scramble, reveal, scroll layer, Lenis + GSAP
 src/theme/       boot script and theme switching
 src/lib/         pure logic with unit tests (clocks, channel, measure, schedule)
 src/styles/      tokens, reset and primitives; index.ts sets the cascade order
-public/          fonts (self-hosted, OFL), brand icons, photos
+public/          fonts (self-hosted, OFL), brand icons, photos, social previews
 scripts/         build-time helpers
 tests/e2e/       behaviour, accessibility, no-JS, reduced-motion and SEO checks
 ```

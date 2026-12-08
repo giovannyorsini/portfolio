@@ -36,6 +36,14 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
       description: t("meta.desc", lang),
       locale: lang === "pt" ? "pt_BR" : "en_US",
       alternateLocale: lang === "pt" ? "en_US" : "pt_BR",
+      siteName: "Giovanny Orsini",
+      images: [{ url: `/og/og-${lang}.png`, width: 1200, height: 630, alt: t("meta.title", lang) }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("meta.title", lang),
+      description: t("meta.desc", lang),
+      images: [`/og/og-${lang}.png`],
     },
   };
 }
