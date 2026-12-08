@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf, pathOf } from "@/i18n/locales";
 import { t } from "@/i18n/messages";
 import { LANGUAGE_ALTERNATES, SITE_URL, THEME_COLOR } from "@/lib/site";
+import { BOOT_SCRIPT } from "@/theme/boot";
 import "@/styles";
 
 export const dynamicParams = false;
@@ -52,7 +53,17 @@ export const viewport: Viewport = {
 export default async function LangLayout({ children, ...props }: Params & { children: ReactNode }) {
   const lang = await resolveLang(props);
   return (
-    <html lang={HTML_LANG[lang]}>
+    <html
+      lang={HTML_LANG[lang]}
+      className="no-js"
+      data-variant="X04"
+      data-swap="scramble"
+      data-vt-theme=""
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );
