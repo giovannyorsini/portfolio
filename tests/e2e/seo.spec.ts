@@ -1,12 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-for (const [path, lang, canonical] of [
-  ["/", "en", "/"],
-  ["/pt-br", "pt-BR", "/pt-br"],
+for (const [path, lang, canonical, title, desc] of [
+  ["/", "en", "/", "Giovanny Orsini · Full-stack developer", /^Giovanny Orsini, full-stack web developer/],
+  [
+    "/pt-br",
+    "pt-BR",
+    "/pt-br",
+    "Giovanny Orsini · Desenvolvedor full-stack",
+    /^Giovanny Orsini, desenvolvedor web/,
+  ],
 ] as const) {
-  test(`${path} carries canonical, hreflang and theme-color tags`, async ({ page }) => {
+  test(`${path} carries its own title, description, canonical and hreflang tags`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", desc);
     const href = (sel: string) => page.locator(sel).getAttribute("href");
     expect(new URL((await href('link[rel="canonical"]')) ?? "").pathname).toBe(canonical);
     expect(new URL((await href('link[hreflang="en"]')) ?? "").pathname).toBe("/");
