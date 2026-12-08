@@ -2,6 +2,7 @@ import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { About } from "@/components/sections/About";
 import { Beyond } from "@/components/sections/Beyond";
+import { Contact } from "@/components/sections/Contact";
 import { How } from "@/components/sections/How";
 import { Stack } from "@/components/sections/Stack";
 import { Work } from "@/components/sections/Work";
@@ -20,6 +21,7 @@ export default function Page() {
         <How />
         <About />
         <Beyond />
+        <Contact />
       </main>
       <Footer />
       <LiveRegion />

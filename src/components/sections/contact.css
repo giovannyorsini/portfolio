@@ -1,0 +1,152 @@
+.contact {
+  padding-bottom: calc(var(--section-y) * 0.8);
+}
+
+.contact-h {
+  grid-column: 1 / -1;
+  font-size: clamp(42px, 11.4vw, 60px);
+}
+
+.contact-main {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 26px;
+  margin-top: 56px;
+  align-content: start;
+  align-self: start;
+}
+
+.contact-avail {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-avail::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+  animation: pulse 2.6s var(--ease-x) infinite;
+}
+
+.contact-sub {
+  font-size: 19px;
+  line-height: 1.55;
+  max-width: 40ch;
+}
+
+.contact-main .btn {
+  justify-self: start;
+}
+
+.mail-line {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: -10px;
+}
+
+.mail-line a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ct-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.ct-time svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  flex: none;
+}
+
+.ct-time em {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-time[hidden] {
+  display: none;
+}
+
+.socials {
+  grid-column: 1 / -1;
+  margin-top: 48px;
+}
+
+.socials li {
+  border-top: 1px solid var(--line);
+}
+
+.socials li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.socials a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  font-size: 18px;
+  font-weight: 500;
+  transition:
+    color var(--t-hover),
+    padding var(--t-state) var(--ease-x);
+}
+
+.socials a:hover {
+  color: var(--accent);
+  padding-left: 6px;
+}
+
+.socials svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: transform var(--t-state) var(--ease-x);
+}
+
+.socials a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 768px) {
+  .contact-h {
+    font-size: clamp(64px, 9vw, 84px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-h {
+    grid-column: 1 / span 10;
+    font-size: clamp(80px, 7.4vw, 120px);
+  }
+
+  .contact-main {
+    grid-column: 1 / span 6;
+    margin-top: 72px;
+  }
+
+  .socials {
+    grid-column: 8 / span 5;
+    margin-top: 72px;
+    align-self: start;
+  }
+}
