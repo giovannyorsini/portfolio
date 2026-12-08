@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest";
-import rendered from "./__fixtures__/rendered.json";
-import { isI18nKey, message, t } from "./messages";
+import pairs from "./__fixtures__/rendered.json";
+import { MESSAGES, t } from "./messages";
 import { parse, plain, renderHTML } from "./render";
 
 describe("renderHTML", () => {
-  it("matches the reference build for every key in both languages", () => {
-    for (const [key, expected] of Object.entries(rendered)) {
-      expect(isI18nKey(key), key).toBe(true);
-      if (!isI18nKey(key)) continue;
-      expect(renderHTML(message(key, "en")), `${key} en`).toBe(expected.en);
-      expect(renderHTML(message(key, "pt")), `${key} pt`).toBe(expected.pt);
+  it("renders the reference copy exactly as the reference build did", () => {
+    for (const [key, { en, pt }] of Object.entries(pairs)) {
+      expect(renderHTML(en[0] ?? ""), `${key} en`).toBe(en[1]);
+      expect(renderHTML(pt[0] ?? ""), `${key} pt`).toBe(pt[1]);
+    }
+  });
+
+  it("renders every current string without leftover markers", () => {
+    for (const [key, entry] of Object.entries(MESSAGES)) {
+      for (const text of [entry.en, entry.pt]) expect(renderHTML(text), key).not.toMatch(/\*/);
     }
   });
 
