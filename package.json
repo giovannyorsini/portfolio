@@ -18,7 +18,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test --project=e2e-*"
+    "test:e2e": "playwright test --project=e2e-*",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
@@ -42,6 +43,7 @@
     "eslint-config-prettier": "^10.1.9",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "vitest": "5.1.2"
   }

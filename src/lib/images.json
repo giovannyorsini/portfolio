@@ -1,0 +1,32 @@
+{
+  "portrait-square": {
+    "source": "personal-photo.png",
+    "extract": { "left": 232, "top": 10, "width": 560, "height": 560 },
+    "widths": [56, 112, 168]
+  },
+  "portrait": {
+    "source": "personal-photo.png",
+    "extract": { "left": 102, "top": 0, "width": 819, "height": 1024 },
+    "widths": [400, 600, 819]
+  },
+  "nebula-desktop-en": {
+    "source": "desktop-screenshot.png",
+    "extract": { "left": 0, "top": 0, "width": 1904, "height": 1080 },
+    "widths": [640, 960, 1440]
+  },
+  "nebula-desktop-pt": {
+    "source": "desktop-screenshot-pt.png",
+    "extract": { "left": 0, "top": 0, "width": 1904, "height": 1080 },
+    "widths": [640, 960, 1440]
+  },
+  "nebula-mobile-en": {
+    "source": "mobile-screenshot.png",
+    "extract": { "left": 0, "top": 0, "width": 1320, "height": 2868 },
+    "widths": [240, 360, 480]
+  },
+  "nebula-mobile-pt": {
+    "source": "mobile-screenshot-pt.png",
+    "extract": { "left": 0, "top": 0, "width": 1320, "height": 2868 },
+    "widths": [240, 360, 480]
+  }
+}

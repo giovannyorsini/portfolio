@@ -20,6 +20,7 @@ Live site: [giovannyorsini.dev](https://giovannyorsini.dev)
 | `pnpm test`                                    | Unit tests (Vitest)                                                                 |
 | `pnpm test:e2e`                                | Behaviour, accessibility and SEO tests in Chromium, WebKit and Firefox (Playwright) |
 | `pnpm check:content`                           | Fails while any copy is still a placeholder                                         |
+| `pnpm images`                                  | Re-encode the photos in `src/assets/` into `public/img/`                            |
 
 Install the test browsers once with `pnpm exec playwright install chromium webkit firefox`.
 
@@ -45,6 +46,10 @@ The first visit follows the device's light or dark preference, applied before th
 | `?measure=on`                  | Open with Measure mode on                                                                      |
 | `?tz=America/Los_Angeles`      | Visitor clock zone, **development and preview builds only**. Production uses the device's zone |
 
+## Images
+
+The original PNGs live in `src/assets/`. `pnpm images` crops and encodes them, as listed in `src/lib/images.json`, into `public/img/` as AVIF, WebP and JPEG at several widths. The `Picture` component serves AVIF first, then WebP, with the JPEG as the fallback for browsers that support neither.
+
 ## Environment
 
 Copy `.env.example` to `.env.local` for local overrides. On Vercel, set `NEXT_PUBLIC_SITE_URL` to the real domain; it feeds canonical links, `hreflang`, the sitemap and `robots.txt`. Without it the build falls back to Vercel's production URL.
@@ -61,13 +66,14 @@ Copy `.env.example` to `.env.local` for local overrides. On Vercel, set `NEXT_PU
 src/app/[lang]/  layout (html, metadata, boot script) and the page
 src/app/         sitemap and robots
 src/proxy.ts     locale negotiation
-src/components/  header, hero, sections, overlays (channel, measure), footer, shell
+src/assets/      original photos and screenshots (never served)
+src/components/  header, hero, sections, overlays (channel, measure), footer, media, shell
 src/i18n/        messages, rendering, the T component, the language switch
 src/motion/      event bus, scramble, reveal, scroll layer, Lenis + GSAP
 src/theme/       boot script and theme switching
 src/lib/         pure logic with unit tests (clocks, channel, measure, schedule)
 src/styles/      tokens, reset and primitives; index.ts sets the cascade order
-public/          fonts (self-hosted, OFL), brand icons, stand-in photos
+public/          fonts (self-hosted, OFL), brand icons, photos
 scripts/         build-time helpers
 tests/e2e/       behaviour, accessibility, no-JS, reduced-motion and SEO checks
 ```
