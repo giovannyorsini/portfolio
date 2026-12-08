@@ -1,0 +1,83 @@
+.steps {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 40px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 10px;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 14px;
+  width: 11px;
+  height: 11px;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+  transition: background-color var(--t-state);
+}
+
+.step:hover::before {
+  background: var(--accent);
+}
+
+.step-n {
+  font-stretch: 125%;
+  font-weight: 250;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.step h3 {
+  font-size: clamp(26px, 7vw, 32px);
+}
+
+.step p {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: 40px 0 0;
+  }
+
+  .steps::before {
+    left: 0;
+    right: 0;
+    top: 5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .step::before {
+    left: 0;
+    top: -40px;
+  }
+
+  .step-n {
+    font-size: 88px;
+  }
+}

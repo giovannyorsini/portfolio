@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
+import { How } from "@/components/sections/How";
 import { Stack } from "@/components/sections/Stack";
 import { Work } from "@/components/sections/Work";
 import { LiveRegion } from "@/components/shell/LiveRegion";
@@ -14,6 +15,7 @@ export default function Page() {
       <main id="main">
         <Work />
         <Stack />
+        <How />
       </main>
       <Footer />
       <LiveRegion />

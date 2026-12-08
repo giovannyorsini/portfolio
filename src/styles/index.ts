@@ -10,4 +10,5 @@ import "./theme.css";
 import "@/components/sections/artboard.css";
 import "@/components/sections/work.css";
 import "@/components/sections/stack.css";
+import "@/components/sections/how.css";
 import "@/components/footer/footer.css";
