@@ -55,6 +55,8 @@ The original PNGs live in `src/assets/`. `pnpm images` crops and encodes them, a
 
 Copy `.env.example` to `.env.local` for local overrides. On Vercel, set `NEXT_PUBLIC_SITE_URL` to the real domain; it feeds canonical links, `hreflang`, the sitemap and `robots.txt`. Without it the build falls back to Vercel's production URL.
 
+`robots.txt` lets search engines in only on the Vercel production deployment (`VERCEL_ENV=production`). Preview and local builds disallow everything. On another host, set `SEO_INDEXABLE=1` to allow crawling.
+
 ## Deploying to Vercel
 
 1. Push the repository to GitHub.
