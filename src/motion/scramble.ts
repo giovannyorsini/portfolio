@@ -1,4 +1,4 @@
-import { escapeHtml, parse, plain, renderHTML } from "@/i18n/render";
+import { escapeHtml, parse, plain, renderHTML, wrapSegment } from "@/i18n/render";
 import { emit } from "./bus";
 import { isReduced } from "./reduced";
 
@@ -116,7 +116,7 @@ export function scramble(el: Element, value: string, delay = 0): void {
               } else run += glyph(c);
             }
             if (run) out += `<span class="sx-g">${escapeHtml(run)}</span>`;
-            return seg.em ? `<em>${out}</em>` : out;
+            return wrapSegment(seg, out);
           })
           .join("");
         return lines.length > 1 ? `<span class="ln">${lineHtml}</span>` : lineHtml;

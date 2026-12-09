@@ -17,6 +17,16 @@ describe("renderHTML", () => {
     }
   });
 
+  it("marks words in another language, also inside emphasis", () => {
+    expect(renderHTML("Degree ([[pt-BR:Tecnólogo]]), UNIP.")).toBe(
+      'Degree (<span lang="pt-BR">Tecnólogo</span>), UNIP.',
+    );
+    expect(renderHTML("*[[pt-BR:Bossa Nova]] nights*")).toBe(
+      '<em><span lang="pt-BR">Bossa Nova</span></em><em> nights</em>',
+    );
+    expect(plain("A [[pt-BR:Tecnólogo]] *degree*")).toBe("A Tecnólogo degree");
+  });
+
   it("escapes markup and keeps diacritics", () => {
     expect(renderHTML("a <b> & *c*")).toBe("a &lt;b&gt; &amp; <em>c</em>");
     expect(renderHTML("Além do código")).toBe("Além do código");
