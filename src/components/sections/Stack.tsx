@@ -81,6 +81,8 @@ function ToolItem({ tool, index }: { tool: Tool; index: number }) {
           alt=""
           width={tool.w}
           height={tool.h}
+          loading="lazy"
+          decoding="async"
         />
       )}
       {tool.name}

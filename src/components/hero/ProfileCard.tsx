@@ -9,7 +9,7 @@ import { ClockFace } from "./ClockFace";
 export function ProfileCard() {
   const { lang } = useLang();
   return (
-    <article className="pc">
+    <div className="pc">
       <header className="pc-id" data-part="id">
         <div className="pc-av">
           <Picture name="portrait-square" sizes="56px" alt="" loading="eager" />
@@ -30,6 +30,6 @@ export function ProfileCard() {
         <ClockFace id="clk-you" label="x4.clk.yours" hidden />
         <p className="clk-diff" hidden />
       </div>
-    </article>
+    </div>
   );
 }
