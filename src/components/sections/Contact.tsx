@@ -1,10 +1,5 @@
 import { T } from "@/i18n/T";
-
-const EMAIL = "contact@giovannyorsini.dev";
-const SOCIALS = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/giovanny-orsini" },
-  { name: "GitHub", href: "https://github.com/giovannyorsini" },
-];
+import { EMAIL, SOCIALS } from "@/lib/profile";
 
 export function Contact() {
   return (

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { Hero } from "@/components/hero/Hero";
@@ -12,10 +13,18 @@ import { Work } from "@/components/sections/Work";
 import { LiveRegion } from "@/components/shell/LiveRegion";
 import { PageMotion } from "@/components/shell/PageMotion";
 import { SkipLink } from "@/components/shell/SkipLink";
+import { isRouteLocale, langOf } from "@/i18n/locales";
+import { jsonLd, structuredData } from "@/lib/structured-data";
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isRouteLocale(lang)) notFound();
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData(langOf(lang))) }}
+      />
       <SkipLink />
       <Header />
       <main id="main">

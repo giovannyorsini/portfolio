@@ -1,10 +1,10 @@
 import { T } from "@/i18n/T";
 import type { I18nKey } from "@/i18n/messages";
+import { NEBULA_URL } from "@/lib/profile";
 import { ProjectPreview } from "./ProjectPreview";
 import { SectionHead } from "./SectionHead";
 
 const FOCUS: I18nKey[] = ["work.f1", "work.f2", "work.f3", "work.f4"];
-export const NEBULA_URL = "https://autoestetica-ui.netlify.app";
 
 export function Work() {
   return (
