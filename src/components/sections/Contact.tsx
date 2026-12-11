@@ -1,6 +1,7 @@
 import { T } from "@/i18n/T";
 import { EMAIL, SOCIALS } from "@/lib/profile";
 import { ContactForm } from "./ContactForm";
+import { CopyEmail } from "./CopyEmail";
 
 export function Contact() {
   return (
@@ -12,10 +13,7 @@ export function Contact() {
           <T as="p" k="contact.sub" fx="fade" className="contact-sub" />
           <ContactForm />
           <p className="mail-line">
-            <T k="contact.mailAlt" />{" "}
-            <a className="link-u" href={`mailto:${EMAIL}`}>
-              {EMAIL}
-            </a>
+            <T k="contact.mailAlt" /> <CopyEmail email={EMAIL} />
           </p>
           <p className="ct-time" hidden>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">

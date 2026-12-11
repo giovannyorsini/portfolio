@@ -167,9 +167,26 @@ textarea.cf-input {
   margin-top: -10px;
 }
 
-.mail-line a {
+.mail-line a,
+.mail-copy {
   color: var(--ink);
   font-weight: 500;
+}
+.no-js .mail-copy,
+.no-js .mail-copied,
+html:not(.no-js) .mail-link {
+  display: none;
+}
+.mail-copied {
+  margin-left: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--t-state) var(--ease-x);
+}
+.mail-copied[data-on] {
+  opacity: 1;
 }
 
 .ct-time {

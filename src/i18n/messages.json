@@ -423,6 +423,14 @@
     "en": "or write to",
     "pt": "ou escreva para"
   },
+  "contact.copyHint": {
+    "en": ", copy to clipboard",
+    "pt": ", copiar para a área de transferência"
+  },
+  "contact.copied": {
+    "en": "Copied",
+    "pt": "Copiado"
+  },
   "x4.intro": {
     "en": "Hey, I’m Giovanny.",
     "pt": "Olá, sou o Giovanny."
