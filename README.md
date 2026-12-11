@@ -57,24 +57,71 @@ Copy `.env.example` to `.env.local` for local overrides. On Vercel, set `NEXT_PU
 
 `robots.txt` lets search engines in only on the Vercel production deployment (`VERCEL_ENV=production`). Preview and local builds disallow everything. On another host, set `SEO_INDEXABLE=1` to allow crawling.
 
+## Contact form
+
+The contact section has a form (name, email, subject, message) that sends through [Resend](https://resend.com)'s free plan, plus a button that copies the email address. Both run on Vercel Hobby with no paid service and no captcha. Without JavaScript the form is hidden and a `mailto:` link shows instead.
+
+### Setup
+
+1. Create a Resend account with the email you want to receive messages in, then create an API key with **Sending access** only.
+2. In Vercel, add these variables to **Production** (see `.env.example`):
+   - `RESEND_API_KEY`: the key.
+   - `CONTACT_TO`: the inbox that receives messages.
+   - `CONTACT_SECRET`: a long random string.
+3. Add `CONTACT_DRY_RUN=1`, `CONTACT_TO` and `CONTACT_SECRET` to **Preview** so preview deployments accept messages without sending any.
+4. Add one Vercel firewall rule (Hobby includes one): in **Firewall > Custom Rules**, match _Request Path starts with_ `/api/contact`, rate limit 12 requests per 10 minutes per IP (fixed window), action _Deny_.
+
+Locally, set `CONTACT_DRY_RUN=1`, `CONTACT_TO` and `CONTACT_SECRET` in `.env.local`. Playwright starts its server in dry-run mode.
+
+### Test sender
+
+Resend's shared sender `onboarding@resend.dev` is for testing and delivers only to the email of the Resend account, so set `CONTACT_TO` to that same address while testing. Replies still go to the visitor, because the message sets Reply-To.
+
+### Using your own domain
+
+1. Add and verify the domain in Resend (DNS records).
+2. Set `CONTACT_FROM` to an address on it, for example `Portfolio <contact@yourdomain.com>`.
+3. Set `CONTACT_TO` to any inbox you like.
+4. Set `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy. No code changes.
+
+### Protection
+
+- Same-origin only: the `Origin` header must match the host and `Sec-Fetch-Site` must be `same-origin`.
+- JSON only, with a 4 KB body cap.
+- A signed token from `GET /api/contact/token` must be at least 3 seconds old and at most 1 hour old.
+- A hidden field that humans never fill; bots that do get a fake success.
+- Names, subjects and messages are cleaned of line breaks and control characters, so nothing reaches email headers. Emails are plain text.
+- At most 2 links per message, and text with no letters or long repeated runs is refused.
+- 5 messages per 10 minutes per IP in memory (best effort on serverless), plus the Vercel rule above.
+- An idempotency key derived from the token, so a double submit sends one email.
+- Errors are generic, and message content is never logged.
+
+### Limits and policies
+
+- Resend Free: 100 emails a day, 3,000 a month, 30-day logs. Resend keeps the message for those 30 days; the privacy note on the form says so. This site stores nothing else and sets no cookies.
+- This deployment runs on Vercel Hobby, which is intended for personal, non-commercial use. See the [terms](https://vercel.com/legal/terms).
+- Under Brazil's LGPD, the visitor's data is used only to reply. Adding analytics or an auto-reply would require updating the privacy note on the form.
+
 ## Deploying to Vercel
 
 1. Push the repository to GitHub.
 2. In Vercel, import the repository. The defaults work: Next.js, pnpm, `pnpm build`.
 3. Set `NEXT_PUBLIC_SITE_URL` in the project's Environment Variables, and add the domain if there is one.
+4. Set the contact form variables described in [Contact form](#contact-form).
 
 ## Project layout
 
 ```
 src/app/[lang]/  layout (html, metadata, boot script) and the page
 src/app/         sitemap, robots, favicon and app icons
+src/app/api/     contact form endpoints (token and send)
 src/proxy.ts     locale negotiation
 src/assets/      original photos and screenshots (never served)
 src/components/  header, hero, sections, overlays (channel, measure), footer, media, shell
 src/i18n/        messages, rendering, the T component, the language switch
 src/motion/      event bus, scramble, reveal, scroll layer, Lenis + GSAP
 src/theme/       boot script and theme switching
-src/lib/         pure logic with unit tests (clocks, channel, measure, schedule)
+src/lib/         pure logic with unit tests (clocks, channel, measure, schedule, contact)
 src/styles/      tokens, reset and primitives; index.ts sets the cascade order
 public/          fonts (self-hosted, OFL), brand icons, photos, social previews
 scripts/         build-time helpers

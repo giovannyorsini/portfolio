@@ -27,7 +27,9 @@
 
 .link-u:hover,
 a:hover > .link-u,
-a:focus-visible > .link-u {
+a:focus-visible > .link-u,
+button:hover > .link-u,
+button:focus-visible > .link-u {
   background-size: 100% 1.5px;
 }
 
@@ -84,7 +86,9 @@ a:focus-visible > .link-u {
 
 .link-u:hover,
 a:hover > .link-u,
-a:focus-visible > .link-u {
+a:focus-visible > .link-u,
+button:hover > .link-u,
+button:focus-visible > .link-u {
   background-size:
     100% 1.5px,
     100% 4px;

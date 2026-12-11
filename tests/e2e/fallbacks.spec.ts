@@ -12,7 +12,8 @@ test.describe("without JavaScript", () => {
       await expect(page.locator(sel)).toBeHidden();
     }
     await expect(page.locator("#work .sec-h")).toBeVisible();
-    await expect(page.locator(".contact-cta")).toBeVisible();
+    await expect(page.locator(".contact-form")).toBeHidden();
+    await expect(page.locator('.mail-line a[href="mailto:contact@giovannyorsini.dev"]')).toBeVisible();
   });
 
   test("the card shows only Brasília's zone, with no empty clock", async ({ page }) => {

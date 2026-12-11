@@ -16,3 +16,8 @@ test("self-hosted fonts are cached for a year", async ({ request }) => {
   expect(res.status()).toBe(200);
   expect(res.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
 });
+
+test("api responses are never cached", async ({ request }) => {
+  expect((await request.get("/api/contact")).headers()["cache-control"]).toBe("no-store");
+  expect((await request.get("/api/contact/token")).headers()["cache-control"]).toBe("no-store");
+});
