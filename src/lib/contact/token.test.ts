@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { MAX_AGE_MS, MIN_AGE_MS, checkToken, issueToken } from "./token";
+import { MAX_AGE_MS, MIN_AGE_MS } from "./timing";
+import { checkToken, issueToken } from "./token";
 
 const SECRET = "test-secret";
 const T0 = 1_800_000_000_000;

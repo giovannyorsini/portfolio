@@ -303,9 +303,81 @@
     "en": "I’m interested in useful products, well-made projects and good collaborations. Tell me what you have in mind.",
     "pt": "Gosto de produtos úteis, projetos bem feitos e boas parcerias. Me conta o que você tem em mente."
   },
-  "contact.cta": {
-    "en": "Email me",
-    "pt": "Mande um e-mail"
+  "contact.form": {
+    "en": "Contact form",
+    "pt": "Formulário de contato"
+  },
+  "contact.f.name": {
+    "en": "Name",
+    "pt": "Nome"
+  },
+  "contact.f.email": {
+    "en": "Email",
+    "pt": "E-mail"
+  },
+  "contact.f.subject": {
+    "en": "Subject",
+    "pt": "Assunto"
+  },
+  "contact.f.message": {
+    "en": "Message",
+    "pt": "Mensagem"
+  },
+  "contact.send": {
+    "en": "Send message",
+    "pt": "Enviar mensagem"
+  },
+  "contact.privacy": {
+    "en": "Your details are used only to reply to you. This site stores nothing; the message is delivered by Resend, which keeps it for up to 30 days.",
+    "pt": "Seus dados servem só para eu responder a você. Este site não guarda nada; a mensagem é entregue pelo Resend, que a mantém por até 30 dias."
+  },
+  "contact.err.required": {
+    "en": "Please fill this in.",
+    "pt": "Preencha este campo."
+  },
+  "contact.err.too_short": {
+    "en": "Use at least {n} characters.",
+    "pt": "Use pelo menos {n} caracteres."
+  },
+  "contact.err.too_long": {
+    "en": "Use at most {n} characters.",
+    "pt": "Use no máximo {n} caracteres."
+  },
+  "contact.err.email": {
+    "en": "Enter a valid email, like name@example.com.",
+    "pt": "Digite um e-mail válido, como nome@exemplo.com."
+  },
+  "contact.err.links": {
+    "en": "Include at most {n} links.",
+    "pt": "Inclua no máximo {n} links."
+  },
+  "contact.err.gibberish": {
+    "en": "This doesn’t look like a message yet.",
+    "pt": "Isso ainda não parece uma mensagem."
+  },
+  "contact.status.sending": {
+    "en": "Sending…",
+    "pt": "Enviando…"
+  },
+  "contact.status.sent": {
+    "en": "Thanks, your message was sent. I’ll reply to the email you gave.",
+    "pt": "Obrigado, sua mensagem foi enviada. Vou responder no e-mail que você informou."
+  },
+  "contact.status.invalid": {
+    "en": "Please check the highlighted fields.",
+    "pt": "Confira os campos destacados."
+  },
+  "contact.status.rate_limited": {
+    "en": "Too many messages in a short time. Try again in a few minutes, or write to the address below.",
+    "pt": "Muitas mensagens em pouco tempo. Tente de novo em alguns minutos ou escreva para o e-mail abaixo."
+  },
+  "contact.status.unavailable": {
+    "en": "The form isn’t available right now. Please write to the address below.",
+    "pt": "O formulário não está disponível agora. Escreva para o e-mail abaixo."
+  },
+  "contact.status.failed": {
+    "en": "The message couldn’t be sent. Try again, or write to the address below.",
+    "pt": "Não foi possível enviar a mensagem. Tente de novo ou escreva para o e-mail abaixo."
   },
   "footer.line": {
     "en": "Still curious. Still building.",

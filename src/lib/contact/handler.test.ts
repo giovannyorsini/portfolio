@@ -4,7 +4,8 @@ import type { ContactConfig } from "./config";
 import { handleContact, handleToken, MAX_BODY_BYTES, type Deps } from "./handler";
 import { createLimiter } from "./rate-limit";
 import type { Sender } from "./resend";
-import { issueToken, MIN_AGE_MS } from "./token";
+import { MIN_AGE_MS } from "./timing";
+import { issueToken } from "./token";
 const NOW = 1_700_000_000_000;
 const config: ContactConfig = {
   ready: true,

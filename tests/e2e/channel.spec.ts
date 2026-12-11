@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
 
-test("the water runs down the gutter, clicks each hanger and lands at the email button", async ({ page }) => {
+test("the water runs down the gutter, clicks each hanger and lands at the send button", async ({ page }) => {
   await page.goto("/?intro=off&smooth=off");
   const channel = page.locator(".channel");
   const hangers = channel.locator(".ch-hanger");
@@ -19,17 +19,22 @@ test("the water runs down the gutter, clicks each hanger and lands at the email 
   await expect(channel).toHaveClass(/is-landed/);
   await expect(channel.locator(".ch-hanger.is-hit")).toHaveCount(5);
 
-  const [drop, cta] = await Promise.all([
-    channel.locator(".ch-drop").boundingBox(),
-    page.locator(".contact-cta").boundingBox(),
-  ]);
-  expect(
-    Math.abs((drop?.y ?? 0) + (drop?.height ?? 0) / 2 - ((cta?.y ?? 0) + (cta?.height ?? 0) / 2)),
-  ).toBeLessThan(2);
-  expect((cta?.x ?? 0) - ((drop?.x ?? 0) + (drop?.width ?? 0) / 2)).toBeCloseTo(14, 0);
+  const gap = async () => {
+    const [drop, cta] = await Promise.all([
+      channel.locator(".ch-drop").boundingBox(),
+      page.locator(".contact-cta").boundingBox(),
+    ]);
+    if (!drop || !cta) return { dy: Infinity, dx: Infinity };
+    return {
+      dy: Math.abs(drop.y + drop.height / 2 - (cta.y + cta.height / 2)),
+      dx: cta.x - (drop.x + drop.width / 2),
+    };
+  };
+  await expect.poll(async () => (await gap()).dy).toBeLessThan(2);
+  expect((await gap()).dx).toBeCloseTo(14, 0);
 });
 
-test("the gutter follows the email button when the layout changes", async ({ page }) => {
+test("the gutter follows the send button when the layout changes", async ({ page }) => {
   await page.goto("/?intro=off&smooth=off");
   const end = () => page.locator(".ch-ring").evaluate((el) => Number(el.getAttribute("cy")));
   await expect.poll(end).toBeGreaterThan(0);

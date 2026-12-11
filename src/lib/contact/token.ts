@@ -1,7 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-export const MIN_AGE_MS = 3_000;
-export const MAX_AGE_MS = 60 * 60 * 1000;
+import { MAX_AGE_MS, MIN_AGE_MS } from "./timing";
 const CLOCK_SKEW_MS = 5_000;
 
 export type TokenCheck = "ok" | "too_fast" | "expired" | "invalid";

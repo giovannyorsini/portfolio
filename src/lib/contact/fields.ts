@@ -12,6 +12,7 @@ export const LIMITS: Record<Field, { min: number; max: number }> = {
   message: { min: 10, max: 2000 },
 };
 export const MAX_LINKS = 2;
+export const HONEYPOT = "website";
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const LINE_BREAKS = /[\r\n\t\u2028\u2029\u0085]+/g;

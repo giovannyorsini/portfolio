@@ -45,6 +45,122 @@
   justify-self: start;
 }
 
+.contact-form {
+  --field-line: color-mix(in srgb, var(--muted) 75%, var(--bg));
+  position: relative;
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+.no-js .contact-form {
+  display: none;
+}
+.cf-row {
+  display: grid;
+  gap: 20px;
+}
+.cf-field {
+  display: grid;
+  gap: 8px;
+}
+.cf-label {
+  justify-self: start;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cf-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition:
+    border-color var(--t-hover),
+    box-shadow var(--t-hover);
+}
+.cf-input:hover {
+  border-color: var(--muted);
+}
+.cf-input:focus-visible {
+  border-color: var(--focus);
+  border-radius: 4px;
+  outline-offset: 2px;
+}
+textarea.cf-input {
+  min-height: 168px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.cf-input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+.cf-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.cf-foot:empty {
+  display: none;
+}
+.cf-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cf-err {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+.cf-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.cf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 4px;
+}
+.contact-cta[aria-busy="true"] {
+  cursor: progress;
+}
+.contact-cta[aria-busy="true"]::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.2s var(--ease-x) infinite;
+}
+.cf-status {
+  flex: 1 1 220px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cf-status[data-tone="ok"] {
+  color: var(--ink);
+}
+.cf-status[data-tone="error"] {
+  color: var(--danger);
+}
+.cf-privacy {
+  max-width: 60ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .mail-line {
   font-size: 15px;
   color: var(--muted);
@@ -128,6 +244,9 @@
 }
 
 @media (min-width: 768px) {
+  .cf-row {
+    grid-template-columns: 1fr 1fr;
+  }
   .contact-h {
     font-size: clamp(64px, 9vw, 84px);
   }

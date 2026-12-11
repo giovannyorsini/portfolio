@@ -1,12 +1,11 @@
 import { createHash } from "node:crypto";
 import type { ContactConfig } from "./config";
 import { buildMail } from "./email";
-import { hasErrors, normalize, validate, type Errors } from "./fields";
+import { HONEYPOT, hasErrors, normalize, validate, type Errors } from "./fields";
 import type { Limiter } from "./rate-limit";
 import type { Sender } from "./resend";
 import { checkToken, issueToken } from "./token";
 export const MAX_BODY_BYTES = 4 * 1024;
-export const HONEYPOT = "website";
 export type ContactError =
   | "forbidden"
   | "unsupported"

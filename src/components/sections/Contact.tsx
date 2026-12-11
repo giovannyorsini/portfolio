@@ -1,5 +1,6 @@
 import { T } from "@/i18n/T";
 import { EMAIL, SOCIALS } from "@/lib/profile";
+import { ContactForm } from "./ContactForm";
 
 export function Contact() {
   return (
@@ -9,13 +10,7 @@ export function Contact() {
         <div className="contact-main" data-reveal="" data-m-gaps="">
           <T as="p" k="x4.avail" fx="fade" className="contact-avail" />
           <T as="p" k="contact.sub" fx="fade" className="contact-sub" />
-          <T
-            as="a"
-            k="contact.cta"
-            fx="scramble"
-            className="btn btn-primary contact-cta"
-            href={`mailto:${EMAIL}`}
-          />
+          <ContactForm />
           <p className="mail-line">
             <T k="contact.mailAlt" />{" "}
             <a className="link-u" href={`mailto:${EMAIL}`}>

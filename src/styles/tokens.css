@@ -69,6 +69,7 @@
   --mz-col: color-mix(in srgb, #ff8a3d 5.5%, transparent);
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
   --tag-ink: #86a8ff;
+  --danger: #ff9b8f;
   color-scheme: dark;
 }
 
@@ -95,6 +96,7 @@
   --mz-ink: #ffffff;
   --mz-col: color-mix(in srgb, #c2410c 4%, transparent);
   --tag-ink: #1840b0;
+  --danger: #b42318;
   --shadow: 0 18px 40px -26px rgba(20, 23, 25, 0.45);
   color-scheme: light;
 }
