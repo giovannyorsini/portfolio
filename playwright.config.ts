@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { CONTACT_ENV } from "./tests/contact";
 import { APP_PORT, APP_URL } from "./tests/urls";
 
 const reuse = !process.env.CI;
@@ -20,6 +21,7 @@ export default defineConfig({
       command: `pnpm build && pnpm start -p ${APP_PORT}`,
       url: APP_URL + "/pt-br",
       reuseExistingServer: reuse,
+      env: CONTACT_ENV,
       timeout: 240_000,
     },
   ],
