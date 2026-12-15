@@ -4,6 +4,16 @@ A bilingual (EN / PT-BR) single-page portfolio built with Next.js, React and Typ
 
 Live site: [giovannyorsini.dev](https://giovannyorsini.dev)
 
+## Highlights
+
+- Bilingual routing: `/` and `/pt-br`, negotiated in `src/proxy.ts`, with an in-place language switch that keeps the URL in sync.
+- Theme resolved before the first paint, so there is no flash between light and dark.
+- A contact form with layered abuse protection (origin checks, signed tokens, a honeypot, input cleaning and rate limits) that sends through Resend. See [Contact form](#contact-form).
+- Accessibility and fallbacks: keyboard and screen-reader checks, a working page without JavaScript, and reduced-motion support.
+- Image pipeline that serves AVIF, then WebP, then JPEG from the same source.
+- SEO: canonical and `hreflang` links, sitemap, `robots.txt` that depends on the deployment, structured data and social previews.
+- Unit tests with Vitest and end-to-end tests with Playwright in Chromium, WebKit and Firefox.
+
 ## Requirements
 
 - Node.js 20.9 or newer
@@ -73,16 +83,12 @@ The contact section has a form (name, email, subject, message) that sends throug
 
 Locally, set `CONTACT_DRY_RUN=1`, `CONTACT_TO` and `CONTACT_SECRET` in `.env.local`. Playwright starts its server in dry-run mode.
 
-### Test sender
+### Sender and domain
 
-Resend's shared sender `onboarding@resend.dev` is for testing and delivers only to the email of the Resend account, so set `CONTACT_TO` to that same address while testing. Replies still go to the visitor, because the message sets Reply-To.
-
-### Using your own domain
-
-1. Add and verify the domain in Resend (DNS records).
-2. Set `CONTACT_FROM` to an address on it, for example `Portfolio <contact@yourdomain.com>`.
-3. Set `CONTACT_TO` to any inbox you like.
-4. Set `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy. No code changes.
+- The public address is `contact@giovannyorsini.dev` (`EMAIL` in `src/lib/profile.ts`). Email routing on the domain forwards it to a private inbox.
+- Form messages are sent by Resend from `CONTACT_FROM` (`Portfolio <contact@giovannyorsini.dev>`) straight to `CONTACT_TO`, so they don't pass through email routing.
+- Set `CONTACT_FROM` in production. Without it the sender falls back to Resend's shared test sender, `onboarding@resend.dev`, which only delivers to the email of the Resend account.
+- To use another domain, verify it in Resend (DNS records), set `CONTACT_FROM` to an address on it, set `CONTACT_TO` to any inbox, set `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy. No code changes.
 
 ### Protection
 
