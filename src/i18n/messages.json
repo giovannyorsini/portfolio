@@ -328,8 +328,8 @@
     "pt": "Enviar mensagem"
   },
   "contact.privacy": {
-    "en": "Your details are used only to reply to you. This site stores nothing; the message is delivered by Resend, which keeps it for up to 30 days.",
-    "pt": "Seus dados servem só para eu responder a você. Este site não guarda nada; a mensagem é entregue pelo Resend, que a mantém por até 30 dias."
+    "en": "Your details are used only to reply to you. This site stores nothing. Messages from this form are delivered by Resend, which keeps them for up to 30 days. Emails sent straight to the address pass through Cloudflare Email Routing.",
+    "pt": "Seus dados servem só para eu responder a você. Este site não guarda nada. As mensagens deste formulário são entregues pelo Resend, que as mantém por até 30 dias. E-mails enviados direto ao endereço passam pelo Cloudflare Email Routing."
   },
   "contact.err.required": {
     "en": "Please fill this in.",
