@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
+  "author": "Giovanny Orsini da Silva <contact@giovannyorsini.dev>",
+  "homepage": "https://giovannyorsini.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovannyorsini/portfolio.git"
+  },
   "type": "module",
   "packageManager": "pnpm@12.26.0",
   "engines": {
