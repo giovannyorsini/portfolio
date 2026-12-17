@@ -64,6 +64,7 @@ export function startClocks(): () => void {
     { el: mine, tz: MY_TZ },
     { el: showVisitor ? yours : null, tz: visitor ?? MY_TZ },
   ];
+  // The second hand only moves forward from where it started.
   const loadSec = Math.floor(Date.now() / 1000);
   const loadS = partsOf(MY_TZ, new Date(loadSec * 1000)).second;
 

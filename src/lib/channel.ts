@@ -42,6 +42,7 @@ export function hangerPath(x0: number, y: number): string {
   );
 }
 
+// Probes 62% down the viewport.
 export function channelProgress(input: {
   scrollY: number;
   vh: number;

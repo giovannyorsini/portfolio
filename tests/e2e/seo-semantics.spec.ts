@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// The server-rendered HTML is what crawlers read, so every check runs without JavaScript.
 test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
 
 const PAGES = [

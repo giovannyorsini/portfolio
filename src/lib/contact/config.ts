@@ -7,6 +7,7 @@ export type ContactConfig =
 
 type Env = Partial<Record<string, string | undefined>>;
 
+// A missing value disables the form instead of failing the build.
 export function readConfig(env: Env = process.env): ContactConfig {
   const dryRun = env.CONTACT_DRY_RUN === "1";
   const secret = env.CONTACT_SECRET?.trim() || (dryRun ? DEV_SECRET : "");

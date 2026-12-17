@@ -210,6 +210,7 @@ export function initMeasureMode({ btn, svg, cols, items, tip }: Els): () => void
     paint();
   };
 
+  // Reveals, swaps and tab changes move things after the last scroll, so re-measure when they settle.
   const onSettle = (e: Event) => {
     if (state.on && !(e.target as Element | null)?.closest?.(".mz-btn")) paint();
   };
@@ -220,6 +221,7 @@ export function initMeasureMode({ btn, svg, cols, items, tip }: Els): () => void
     paint();
   };
 
+  // On mobile the toggle waits below the hero so it doesn't cover the hero buttons.
   const small = window.matchMedia(SMALL_QUERY);
   let heroInView = false;
   const tuck = () => btn.classList.toggle("is-tucked", small.matches && heroInView);

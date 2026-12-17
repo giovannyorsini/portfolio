@@ -12,6 +12,7 @@ export function ProfileCard() {
     <div className="pc">
       <header className="pc-id" data-part="id">
         <div className="pc-av">
+          {/* The name beside it already describes the photo, so alt stays empty. */}
           <Picture name="portrait-square" sizes="56px" alt="" loading="eager" />
         </div>
         <div>

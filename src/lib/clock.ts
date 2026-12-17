@@ -95,6 +95,7 @@ export function span(min: number): string {
   return (h ? `${h} h` : "") + (h && m ? " " : "") + (m ? `${m} min` : "");
 }
 
+// Some engines still report these legacy IANA names.
 const RENAMED: Record<string, string> = {
   "Asia/Calcutta": "Asia/Kolkata",
   "Asia/Saigon": "Asia/Ho_Chi_Minh",

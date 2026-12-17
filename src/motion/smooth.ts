@@ -67,6 +67,7 @@ export function initSmoothScroll(): () => void {
     if (!el && id !== "top") return;
     e.preventDefault();
     history.replaceState(history.state, "", `#${id}`);
+    // Wait a frame so the mobile menu can close and release inert first.
     requestAnimationFrame(() => glide(lenis, id === "top" ? null : el));
   };
 

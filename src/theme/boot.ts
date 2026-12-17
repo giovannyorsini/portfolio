@@ -6,6 +6,7 @@ export function isTheme(value: unknown): value is Theme {
   return value === "dark" || value === "light";
 }
 
+// Self-contained: it is serialized into the inline boot script.
 export function resolveTheme(param: string | null, saved: string | null, prefersLight: boolean): Theme {
   for (const v of [param, saved]) if (v === "dark" || v === "light") return v;
   return prefersLight ? "light" : "dark";

@@ -11,6 +11,7 @@ test("the progress bar fills and the header turns solid as the page scrolls", as
   await expect(page.locator(".site-header")).not.toHaveClass(/is-scrolled/);
 
   await scrollTo(page, 100_000);
+  // Firefox can stop a fraction of a pixel short of the bottom.
   await expect
     .poll(async () => Number((await bar.getAttribute("style"))?.match(/scaleX\(([\d.]+)\)/)?.[1] ?? 0))
     .toBeGreaterThan(0.999);
@@ -45,6 +46,7 @@ test("anchor links glide below the header and move focus to the section", async 
   await expect(page.locator("#about")).toBeFocused();
   await expect(page).toHaveURL(/#about$/);
   const expected = await page.locator(".site-header").evaluate((el) => (el as HTMLElement).offsetHeight + 8);
+  // Scroll positions are whole pixels, section tops may not be.
   await expect
     .poll(() => page.locator("#about").evaluate((el) => el.getBoundingClientRect().top))
     .toBeGreaterThanOrEqual(expected - 1);

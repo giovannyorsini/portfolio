@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
+// Faint aria-hidden decoration: photo-slot monograms and code line numbers.
 const DECORATIVE = [".pc-av > span", ".portrait-mono", ".cl-n"];
 
 const axe = (page: Page) => DECORATIVE.reduce((b, sel) => b.exclude(sel), new AxeBuilder({ page }));

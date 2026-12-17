@@ -12,6 +12,7 @@ export const LIMITS: Record<Field, { min: number; max: number }> = {
   message: { min: 10, max: 2000 },
 };
 export const MAX_LINKS = 2;
+// Humans never see this field; a bot that fills it gets a fake success.
 export const HONEYPOT = "website";
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
@@ -21,6 +22,7 @@ const LINK = /\bhttps?:\/\/|\bwww\./gi;
 const LETTER = /\p{L}/u;
 const REPEATED = /(.)\1{11,}/u;
 
+// Strips line breaks and control characters so the value is safe in email headers.
 export function singleLine(value: string): string {
   return value.normalize("NFC").replace(LINE_BREAKS, " ").replace(CONTROL, "").replace(/\s+/g, " ").trim();
 }

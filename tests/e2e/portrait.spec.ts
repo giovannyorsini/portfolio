@@ -33,6 +33,7 @@ test("the About portrait is described in Portuguese on /pt-br", async ({ page })
 
 test("a browser without AVIF or WebP falls back to the JPEG", async ({ page }) => {
   await page.goto("/?intro=off");
+  // A browser that supports neither type only reads the <img>, so render that alone.
   const result = await page.locator(".portrait img").evaluate(async (el: HTMLImageElement) => {
     const bare = new Image(el.width, el.height);
     bare.sizes = el.sizes;

@@ -12,6 +12,7 @@ type Props<E extends ElementType> = { k: I18nKey; as?: E; fx?: Fx } & Omit<
   "children" | "dangerouslySetInnerHTML"
 >;
 
+// Rendered once; later language swaps rewrite the DOM directly.
 export function T<E extends ElementType = "span">({ k, as, fx, ...rest }: Props<E>) {
   const initialLang = useInitialLang();
   const Tag: ElementType = as ?? "span";

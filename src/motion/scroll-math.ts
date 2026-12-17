@@ -1,3 +1,4 @@
+// Eases 9% of the remaining distance per 60 Hz frame; Lenis damps with exp(-lerp * 60 * dt).
 export const LENIS_LERP = -Math.log(1 - 0.09);
 
 export const SCROLLED_AFTER_PX = 8;

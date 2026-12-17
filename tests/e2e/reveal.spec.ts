@@ -18,6 +18,7 @@ test("toolkit rows stagger by row and their icons by position", async ({ page })
   await page.goto("/?smooth=off");
   const rows = page.locator(".spec-row");
   await expect(rows).toHaveCount(4);
+  // Delays are written on hydration, so poll for them.
   await expect
     .poll(() => rows.evaluateAll((els) => els.map((el) => (el as HTMLElement).style.getPropertyValue("--d"))))
     .toEqual(["0ms", "90ms", "180ms", "270ms"]);

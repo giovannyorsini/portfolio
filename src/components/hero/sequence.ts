@@ -71,6 +71,7 @@ export function createSequence(pg: HTMLElement, select: (tab: Tab, animate: bool
     pg.classList.add("is-typing", "is-building");
     pg.setAttribute("aria-busy", "true");
     codePanel?.setAttribute("aria-hidden", "true");
+    // Nothing focusable may sit inside an aria-hidden region.
     if (pre) pre.tabIndex = -1;
     setState("busy", false);
     select("code", false);

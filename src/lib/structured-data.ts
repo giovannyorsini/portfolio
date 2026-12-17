@@ -56,6 +56,7 @@ export function structuredData(lang: Lang) {
   };
 }
 
+// Escape "<" so the payload can't close the inline script tag.
 export function jsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }

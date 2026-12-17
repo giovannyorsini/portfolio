@@ -40,6 +40,7 @@ export function MeasureButton() {
   );
 }
 
+// React's SVG types omit the global hidden attribute.
 const SVG_HIDDEN = { hidden: true };
 
 export function MeasureOverlay() {

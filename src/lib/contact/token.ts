@@ -9,6 +9,7 @@ function sign(payload: string, secret: string): string {
   return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
+// Format is issuedAt.nonce.signature; the signature stops forging and backdating.
 export function issueToken(secret: string, now = Date.now()): string {
   const payload = `${now.toString(36)}.${randomBytes(12).toString("base64url")}`;
   return `${payload}.${sign(payload, secret)}`;

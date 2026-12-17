@@ -77,6 +77,7 @@ export function scramble(el: Element, value: string, delay = 0): void {
   let visible: Element = el;
   if (!isSvg && el instanceof HTMLElement) {
     el.innerHTML = renderHTML(value);
+    // Lock the final height so glyph jitter can't reflow what follows.
     el.style.minHeight = `${el.offsetHeight}px`;
     el.innerHTML = `<span class="sr-only">${escapeHtml(plain(value))}</span><span class="sx" aria-hidden="true"></span>`;
     visible = el.lastElementChild ?? el;

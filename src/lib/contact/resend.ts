@@ -6,6 +6,7 @@ const TIMEOUT_MS = 8_000;
 export type SendResult = { ok: true } | { ok: false; status: number };
 export type Sender = (mail: Mail, idempotencyKey: string) => Promise<SendResult>;
 
+// Plain fetch against the HTTP API, so there is no SDK dependency.
 export function resendSender(apiKey: string, fetcher: typeof fetch = fetch): Sender {
   return async (mail, idempotencyKey) => {
     try {

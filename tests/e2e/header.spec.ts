@@ -22,6 +22,7 @@ test.describe("theme toggle", () => {
 
   test("follows the OS live only while nothing is saved", async ({ page }) => {
     await page.goto("/");
+    // has-smooth is added by the last effect to run, so every listener exists by then.
     await expect(page.locator("html")).toHaveClass(/has-smooth/);
     await page.emulateMedia({ colorScheme: "light" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");

@@ -89,6 +89,7 @@ export function handleToken(request: Request, deps: Deps): Response {
   if (!deps.config.ready) return fail(503, "unavailable");
   return json(200, { token: issueToken(deps.config.secret, (deps.now ?? Date.now)()) });
 }
+// Checks run cheapest first, so junk is rejected before any real work.
 export async function handleContact(request: Request, deps: Deps): Promise<Response> {
   const now = (deps.now ?? Date.now)();
   if (!sameOrigin(request)) return fail(403, "forbidden");
