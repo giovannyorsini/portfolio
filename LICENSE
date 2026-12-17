@@ -1,0 +1,19 @@
+Copyright (c) 2026 Giovanny Orsini da Silva. All rights reserved.
+
+This source code is published for evaluation only, so that reviewers can read
+and assess the work. No permission is granted to copy, modify, distribute,
+sublicense or use the code, the photographs, the copy or the brand assets in
+this repository, in whole or in part, without the written consent of the
+copyright holder.
+
+This is not an open source project, and contributions are not accepted.
+
+Third-party components keep their own licences:
+
+- Fonts (Archivo, JetBrains Mono): SIL Open Font License, see public/fonts.
+- Brand icons: gilbarbara/logos (CC0) and VS Code Icons (MIT), listed in
+  public/icons/icons-credits.json.
+- Stand-in photographs: Wikimedia Commons, credited in public/img/credits.json.
+- npm dependencies: their respective licences, as declared in each package.
+
+Contact: contact@giovannyorsini.dev

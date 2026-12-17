@@ -137,3 +137,7 @@ tests/e2e/       behaviour, accessibility, no-JS, reduced-motion and SEO checks
 ## Credits
 
 Fonts: Archivo and JetBrains Mono (SIL Open Font License, see `public/fonts`). Brand icons: gilbarbara/logos (CC0) and VS Code Icons (MIT), listed in `public/icons/icons-credits.json`. Stand-in photos: Wikimedia Commons, credited in the footer and `public/img/credits.json`.
+
+## License and contributions
+
+The code is published so reviewers can read it. This is not an open source project: all rights are reserved, see [LICENSE](LICENSE). Issues and pull requests are not accepted. For questions, write to contact@giovannyorsini.dev.
