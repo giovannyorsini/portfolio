@@ -104,9 +104,18 @@ Locally, set `CONTACT_DRY_RUN=1`, `CONTACT_TO` and `CONTACT_SECRET` in `.env.loc
 
 ### Limits and policies
 
-- Resend Free: 100 emails a day, 3,000 a month, 30-day logs. Resend keeps the message for those 30 days; the privacy note on the form says so. This site stores nothing else and sets no cookies.
+- Resend Free: 100 emails a day, 3,000 a month, 30-day logs. Resend keeps the message for those 30 days; the privacy note on the form says so. The form stores nothing else. The only cookie is `go-x-lang`, which remembers the language choice.
 - This deployment runs on Vercel Hobby, which is intended for personal, non-commercial use. See the [terms](https://vercel.com/legal/terms).
-- Under Brazil's LGPD, the visitor's data is used only to reply. Adding analytics or an auto-reply would require updating the privacy note on the form.
+- Under Brazil's LGPD, the visitor's data from the form is used only to reply. An auto-reply would require updating the privacy note on the form. [Analytics](#analytics) is cookieless and collects only aggregate visit data.
+
+## Analytics
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics) counts page views, referrers, countries, devices and browsers. It sets no cookies and builds no visitor profile.
+
+- Enable it once in the Vercel dashboard under **Analytics**. The `Analytics` component in `src/app/[lang]/layout.tsx` does the rest.
+- It renders only on the production deployment (`VERCEL_ENV=production`, see `src/lib/analytics.ts`). Local, preview and Playwright runs send nothing.
+- Hobby includes 50,000 events a month and a 1-month reporting window. Going over pauses collection and never bills. UTM parameters and custom events need a paid plan.
+- To see where visitors come from, filter **Referrers** (for example `linkedin.com` or `github.com`), then read the **Countries** panel. Links that send no referrer, such as a CV file or a messaging app, show up as direct.
 
 ## Deploying to Vercel
 
