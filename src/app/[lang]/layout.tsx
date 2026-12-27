@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/shell/Providers";
 import { HTML_LANG, ROUTE_LOCALES, isRouteLocale, langOf, pathOf } from "@/i18n/locales";
 import { t } from "@/i18n/messages";
+import { analyticsEnabled } from "@/lib/analytics";
 import { LANGUAGE_ALTERNATES, SITE_URL, THEME_COLOR } from "@/lib/site";
 import { BOOT_SCRIPT } from "@/theme/boot";
 import "@/styles";
@@ -75,6 +77,7 @@ export default async function LangLayout({ children, ...props }: Params & { chil
       </head>
       <body>
         <Providers lang={lang}>{children}</Providers>
+        {analyticsEnabled() && <Analytics />}
       </body>
     </html>
   );
